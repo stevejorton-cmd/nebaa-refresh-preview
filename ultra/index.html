@@ -17,41 +17,69 @@
     <div class="diag-blade diag-blade-main"></div>
   </div>
 
-  <!-- Floating Glass Pill-Dock Navigation -->
-  <header class="pill-dock-wrap">
-    <div class="pill-dock">
-      <a class="dock-brand" href="#home" data-route="home">
-        <span class="dock-crest">
-          <img src="https://www.nebaa.org/resources/Pictures/NeBAA%20logo.jpg" alt="NeBAA logo" width="205" height="140" />
-        </span>
-        <span class="dock-wordmark">
-          <strong>Nebraska Business Aviation</strong>
-          <span>NEBAA · CONCEPT EDITION</span>
-        </span>
-      </a>
-
-      <nav class="dock-nav" aria-label="Primary navigation">
-        <a class="dock-link is-active" href="#home" data-route="home">Home</a>
-        <a class="dock-link" href="#events" data-route="events">Events</a>
-        <a class="dock-link" href="#partners" data-route="partners">Partners</a>
-        <a class="dock-link" href="#golf" data-route="golf">Golf</a>
-        <a class="dock-link" href="#join" data-route="join">Join</a>
-      </nav>
-
-      <div class="dock-actions">
-        <a class="dock-std-link" href="../index.html">← Standard</a>
-        <button type="button" class="pill-btn pill-ghost-dark pill-sm" id="openLoginDropBtn">
-          <span class="pill-fill" aria-hidden="true"></span>
-          <span class="pill-txt">Log in</span>
-        </button>
-        <button type="button" class="pill-btn pill-primary pill-sm" id="openMenuDropBtn">
-          <span class="pill-fill" aria-hidden="true"></span>
-          <span class="pill-txt">Menu (15)</span>
-          <span class="pill-arr" aria-hidden="true">▾</span>
-        </button>
+  <div class="ultra-top-shell">
+    <div class="theme-strip" id="ultraThemeBar" aria-label="Theme and copy mode switcher">
+      <div class="container theme-strip-inner">
+        <div class="theme-strip-group">
+          <span class="theme-strip-label">Palette</span>
+          <div class="seg-pills" role="group" aria-label="Color palette">
+            <button type="button" class="seg-pill-btn is-active" data-palette-btn="crimson">
+              <span class="swatch-dot dot-crimson" aria-hidden="true"></span>Crimson
+            </button>
+            <button type="button" class="seg-pill-btn" data-palette-btn="blue">
+              <span class="swatch-dot dot-blue" aria-hidden="true"></span>Avionics Blue
+            </button>
+            <button type="button" class="seg-pill-btn" data-palette-btn="brass">
+              <span class="swatch-dot dot-gold" aria-hidden="true"></span>Gold
+            </button>
+          </div>
+        </div>
+        <div class="theme-strip-group theme-strip-copy">
+          <span class="theme-strip-label">Copy</span>
+          <div class="seg-pills" role="group" aria-label="Copy mode">
+            <button type="button" class="seg-pill-btn is-active" data-copy-btn="exec">Executive</button>
+            <button type="button" class="seg-pill-btn" data-copy-btn="orig">Original</button>
+          </div>
+        </div>
       </div>
     </div>
-  </header>
+
+    <!-- Floating Glass Pill-Dock Navigation -->
+    <header class="pill-dock-wrap">
+      <div class="pill-dock">
+        <a class="dock-brand" href="#home" data-route="home">
+          <span class="dock-crest">
+            <img src="https://www.nebaa.org/resources/Pictures/NeBAA%20logo.jpg" alt="NeBAA logo" width="205" height="140" />
+          </span>
+          <span class="dock-wordmark">
+            <strong>Nebraska Business Aviation</strong>
+            <span>NEBAA · CONCEPT EDITION</span>
+          </span>
+        </a>
+
+        <nav class="dock-nav" aria-label="Primary navigation">
+          <a class="dock-link is-active" href="#home" data-route="home">Home</a>
+          <a class="dock-link" href="#events" data-route="events">Events</a>
+          <a class="dock-link" href="#partners" data-route="partners">Partners</a>
+          <a class="dock-link" href="#golf" data-route="golf">Golf</a>
+          <a class="dock-link" href="#join" data-route="join">Join</a>
+        </nav>
+
+        <div class="dock-actions">
+          <a class="dock-std-link" href="../index.html">← Standard</a>
+          <button type="button" class="pill-btn pill-ghost-dark pill-sm" id="openLoginDropBtn">
+            <span class="pill-fill" aria-hidden="true"></span>
+            <span class="pill-txt">Log in</span>
+          </button>
+          <button type="button" class="pill-btn pill-primary pill-sm" id="openMenuDropBtn">
+            <span class="pill-fill" aria-hidden="true"></span>
+            <span class="pill-txt">Menu (15)</span>
+            <span class="pill-arr" aria-hidden="true">▾</span>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
 
   <!-- Full-Screen Drop-Screen 15-Page Navigation Curtain -->
   <div class="drop-screen" id="dropMenu" role="dialog" aria-modal="true" aria-label="All 15 NeBAA pages">
@@ -82,9 +110,15 @@
         <div class="control-cluster">
           <span class="control-label">PALETTE</span>
           <div class="seg-pills" role="group" aria-label="Color palette">
-            <button type="button" class="seg-pill-btn is-active" data-palette-btn="crimson">Crimson</button>
-            <button type="button" class="seg-pill-btn" data-palette-btn="blue">Avionics Blue</button>
-            <button type="button" class="seg-pill-btn" data-palette-btn="brass">Titanium Brass</button>
+            <button type="button" class="seg-pill-btn is-active" data-palette-btn="crimson">
+              <span class="swatch-dot dot-crimson" aria-hidden="true"></span>Crimson
+            </button>
+            <button type="button" class="seg-pill-btn" data-palette-btn="blue">
+              <span class="swatch-dot dot-blue" aria-hidden="true"></span>Avionics Blue
+            </button>
+            <button type="button" class="seg-pill-btn" data-palette-btn="brass">
+              <span class="swatch-dot dot-gold" aria-hidden="true"></span>Gold
+            </button>
           </div>
         </div>
         <div class="control-cluster">

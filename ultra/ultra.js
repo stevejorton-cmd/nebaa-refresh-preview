@@ -1066,10 +1066,11 @@
   function getStored(k, fb) { try { return localStorage.getItem(k) || fb; } catch (_) { return fb; } }
 
   function applyPalette(p) {
-    const valid = ['crimson', 'blue', 'brass'].includes(p) ? p : 'crimson';
+    const normalized = p === 'gold' ? 'brass' : p;
+    const valid = ['crimson', 'blue', 'brass'].includes(normalized) ? normalized : 'crimson';
     document.documentElement.setAttribute('data-palette', valid);
     document.querySelectorAll('[data-palette-btn]').forEach((b) => b.classList.toggle('is-active', b.dataset.paletteBtn === valid));
-    setStored('nebaa_palette', valid);
+    setStored('nebaa_ultra_palette', valid);
   }
 
   function applyCopyMode(m) {
@@ -1431,7 +1432,11 @@
 
     // Standard Footer Search works cleanly against live NeBAA search
     const hashRoute = (window.location.hash || '').replace(/^#/, '').trim() || 'home';
-    applyPalette(getStored('nebaa_palette', 'crimson'));
+    let queryPalette = '';
+    try {
+      queryPalette = new URLSearchParams(window.location.search).get('palette') || '';
+    } catch (_) {}
+    applyPalette(queryPalette || getStored('nebaa_ultra_palette', 'crimson'));
     applyCopyMode(getStored('nebaa_copy_mode', 'exec'));
     navigateTo(hashRoute, true);
 
