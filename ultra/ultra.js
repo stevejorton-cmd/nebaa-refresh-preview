@@ -247,6 +247,7 @@
 
   const FAA_SVG = '<div style="display:flex;align-items:center;gap:10px;"><svg width="38" height="38" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="19" fill="#081424" stroke="#0284C7" stroke-width="2"/><path d="M10 23 L21 11 L32 23 L25 23 L21 17 L17 23 Z" fill="#FFFFFF"/><rect x="14" y="26" width="14" height="2.5" rx="1.25" fill="#B81D38"/></svg><div style="line-height:1.15;"><strong style="font-size:13px;color:#0B192C;display:block;">Federal Aviation Administration</strong><span class="mono" style="font-size:10px;color:#475569;">U.S. DEPT. OF TRANSPORTATION</span></div></div>';
   const NDOT_SVG = '<div style="display:flex;align-items:center;gap:10px;"><svg width="38" height="38" viewBox="0 0 42 42" aria-hidden="true"><rect x="2" y="2" width="38" height="38" rx="6" fill="#081424" stroke="#0284C7" stroke-width="2"/><polygon points="21,8 28,26 21,22 14,26" fill="#FFFFFF"/><rect x="10" y="29" width="22" height="3" rx="1.5" fill="#0284C7"/></svg><div style="line-height:1.15;"><strong style="font-size:13px;color:#0B192C;display:block;">Nebraska DOT</strong><span class="mono" style="font-size:10px;color:#475569;">DIVISION OF AERONAUTICS</span></div></div>';
+  const CAN_SVG = '<div style="display:flex;align-items:center;gap:10px;"><svg width="38" height="38" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="19" fill="#081424" stroke="#B81D38" stroke-width="2"/><path d="M9 22 C14 14, 28 14, 33 22 C28 19, 14 19, 9 22 Z" fill="#FFFFFF"/><polygon points="21,11 24,27 21,24 18,27" fill="#FFFFFF"/></svg><div style="line-height:1.15;"><strong style="font-size:12.5px;color:#0B192C;display:block;">Corporate Angel Network</strong><span class="mono" style="font-size:10px;color:#475569;">PATIENT AIRLIFT CHARITY</span></div></div>';
 
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -302,7 +303,7 @@
 
           <div class="hero-jet-stage">
             <img src="${JET_IMG}" alt="Corporate business jet parked on ramp with boarding stairs down" />
-            <span class="hero-photo-chip">EPPLEY AIRFIELD · KOMA · 8° SWEPT APERTURE</span>
+            <span class="hero-photo-chip">EPPLEY AIRFIELD · KOMA</span>
           </div>
         </div>
       </section>
@@ -1013,7 +1014,7 @@
     const cards = [
       ['Greater Omaha Aviation STEM Day', 'http://www.aviationstemday.org/', '<img src="https://www.nebaa.org/resources/Pictures/aviationstemday2.png" alt="Greater Omaha Aviation STEM Day logo" />'],
       ['Autism Action Partnership', 'https://autismaction.org/', '<img src="https://images.squarespace-cdn.com/content/v1/605dd39da011436be62a2f8b/1620344598364-53YXZGUI3FI7LHV1JWJ4/aap-800px.png?format=1500w" alt="Autism Action Partnership logo" />'],
-      ['Corporate Angel Network', 'https://www.corpangelnetwork.org/', '<img src="https://docs.candid.org/edoc/11189920" alt="Corporate Angel Network logo" />'],
+      ['Corporate Angel Network', 'https://www.corpangelnetwork.org/', CAN_SVG],
       ['National Business Aviation Association (NBAA)', 'https://nbaa.org/', '<img src="https://nbaa.org/wp-content/themes/nbaa/assets/images/nbaa-main-logo.svg" alt="NBAA logo" />'],
       ['Breakthrough T1D', 'https://www.breakthrought1d.org/', '<img src="https://www2.breakthrought1d.org/jdrf-framework/dist/global/images/jdrf-blue-logo-bg.png" alt="Breakthrough T1D logo" />'],
       ['Federal Aviation Administration (FAA)', 'https://www.faa.gov/', FAA_SVG],
