@@ -1104,11 +1104,15 @@
     closeDrops();
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (target !== 'home') {
-      window.history.replaceState(null, '', '#' + target);
-    } else {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    }
+    try {
+      if (window.location.origin && window.location.origin !== 'null' && window.location.protocol !== 'about:') {
+        if (target !== 'home') {
+          window.history.replaceState(null, '', '#' + target);
+        } else {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      }
+    } catch (_) {}
 
     if (skipCurtain || reduce || !curtain) {
       mountRoute(target);

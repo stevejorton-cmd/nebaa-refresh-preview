@@ -549,12 +549,16 @@
       }
 
       if (pushHash) {
-        const slug = target === 'index.html' ? '' : '#' + target.replace(/\.html$/, '');
-        if (slug) {
-          window.history.replaceState(null, '', slug);
-        } else {
-          window.history.replaceState(null, '', window.location.pathname + window.location.search);
-        }
+        try {
+          if (window.location.origin && window.location.origin !== 'null' && window.location.protocol !== 'about:') {
+            const slug = target === 'index.html' ? '' : '#' + target.replace(/\.html$/, '');
+            if (slug) {
+              window.history.replaceState(null, '', slug);
+            } else {
+              window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+          }
+        } catch (_) {}
       }
 
       window.scrollTo({ top: 0, behavior: 'auto' });

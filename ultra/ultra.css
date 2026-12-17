@@ -151,13 +151,17 @@ html:not([data-copy-mode="orig"]) .copy-orig { display: none !important; }
 
 /* 3. Floating Glass Pill-Dock Header */
 .pill-dock-wrap {
-  position: sticky;
+  position: fixed;
   top: 14px;
+  left: 0;
+  right: 0;
   z-index: 600;
   padding: 0 20px;
-  margin-top: 14px;
+  margin-top: 0;
+  pointer-events: none;
 }
 .pill-dock {
+  pointer-events: auto;
   max-width: 1220px;
   margin: 0 auto;
   display: flex;
@@ -350,8 +354,7 @@ html:not([data-copy-mode="orig"]) .copy-orig { display: none !important; }
 .hero-band {
   background: var(--obsidian);
   color: #FFFFFF;
-  padding: 126px 0 76px;
-  margin-top: -78px;
+  padding: 118px 0 76px;
   border-bottom: 3px solid var(--accent);
 }
 .hero-grid {
@@ -478,8 +481,7 @@ html:not([data-copy-mode="orig"]) .copy-orig { display: none !important; }
 .page-hero {
   background: var(--obsidian);
   color: #FFFFFF;
-  padding: 118px 0 46px;
-  margin-top: -78px;
+  padding: 112px 0 46px;
   border-bottom: 3px solid var(--accent);
 }
 .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--muted-on-dark); margin-bottom: 12px; }
