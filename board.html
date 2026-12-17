@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="crimson" data-copy-mode="exec">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nebraska Business Aviation Association — Board of Directors</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B192C'/%3E%3Ccircle cx='24' cy='8' r='4' fill='%23B41E3A'/%3E%3Ctext x='6' y='22' fill='%23FFFFFF' font-family='sans-serif' font-size='14' font-weight='700'%3EN%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Preview Toolbar -->
+  <div class="preview-bar" id="previewBar">
+    <div class="container preview-bar-inner">
+      <div class="preview-badge">
+        <span class="beacon-dot" aria-hidden="true"></span>
+        <span id="previewBadgeText">NEBAA PROTOTYPE · BOARD OF DIRECTORS</span>
+      </div>
+      <div class="preview-controls">
+        <div class="segmented" role="group" aria-label="Color palette">
+          <button type="button" data-palette-btn="crimson" class="is-active">Crimson</button>
+          <button type="button" data-palette-btn="blue">Avionics Blue</button>
+          <button type="button" data-palette-btn="brass">Navy &amp; Brass</button>
+        </div>
+        <label class="sr-only" for="previewPageSelect">Jump to page</label>
+        <select class="preview-select" id="previewPageSelect" aria-label="Jump to prototype page">
+            <option value="index.html">Home</option>
+            <option value="about.html">About</option>
+            <option value="board.html" selected>Board of Directors</option>
+            <option value="committees.html">Committees</option>
+            <option value="contact.html">Contact Us</option>
+            <option value="partners.html">2026 Partners</option>
+            <option value="events.html">Events</option>
+            <option value="golf.html">Golf Tournament</option>
+            <option value="scholarships.html">Scholarships</option>
+            <option value="academic.html">Academic Scholarship</option>
+            <option value="flight-training.html">Flight Training Scholarship</option>
+            <option value="join.html">Join NeBAA</option>
+            <option value="donations.html">Partnerships / Donations</option>
+            <option value="news.html">News</option>
+            <option value="affiliate-links.html">Affiliate Links</option>
+        </select>
+        <div class="segmented" role="group" aria-label="Copy comparison mode">
+          <button type="button" id="btnExecCopy" class="is-active">Executive Copy</button>
+          <button type="button" id="btnOrigCopy">Original Copy</button>
+        </div>
+        <a class="preview-live-link" id="previewLiveLink" href="https://www.nebaa.org/board" target="_blank" rel="noopener">Live Page ↗</a>
+        <button type="button" class="preview-close" id="closePreviewBar" aria-label="Hide preview bar">×</button>
+      </div>
+    </div>
+  </div>
+  <!-- 1. Crisp White Prominent Brand Bar -->
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="container brand-bar-inner">
+        <a class="brand-lockup" href="index.html">
+          <img
+            class="brand-logo"
+            src="https://www.nebaa.org/resources/Pictures/NeBAA%20logo.jpg"
+            alt="Nebraska Business Aviation Association logo"
+            width="205"
+            height="140"
+          />
+          <div class="brand-titles">
+            <span class="brand-eyebrow">NEBRASKA BUSINESS</span>
+            <span class="brand-name">Aviation Association</span>
+          </div>
+        </a>
+
+        <div class="header-actions">
+          <!-- Wild Apricot Login Widget (Google / Microsoft / Apple / Password) -->
+          <div class="login-wrap" id="loginWrap">
+            <button
+              type="button"
+              class="login-btn"
+              id="loginToggleBtn"
+              aria-expanded="false"
+              aria-controls="loginPopover"
+            >
+              <span class="beacon-dot" aria-hidden="true"></span>
+              <span>Log in</span>
+              <svg class="login-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div class="login-popover" id="loginPopover" hidden>
+              <div class="login-popover-head">
+                <span class="login-popover-title">MEMBER ACCESS</span>
+                <span class="login-popover-badge">WILD APRICOT</span>
+              </div>
+
+              <div class="sso-grid">
+                <button type="button" class="sso-btn" data-sso="Google">
+                  <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
+                    <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.4 7.3 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.3C.5 8.2 0 10.1 0 12s.5 3.8 1.3 5.4l4-3.1z"/>
+                    <path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.5C18 1.2 15.2 0 12 0 7.3 0 3.3 2.6 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/>
+                  </svg>
+                  <span>Google</span>
+                </button>
+                <button type="button" class="sso-btn" data-sso="Microsoft">
+                  <svg width="14" height="14" viewBox="0 0 21 21" aria-hidden="true">
+                    <rect x="1" y="1" width="9" height="9" fill="#F25022"/>
+                    <rect x="11" y="1" width="9" height="9" fill="#7FBA00"/>
+                    <rect x="1" y="11" width="9" height="9" fill="#00A4EF"/>
+                    <rect x="11" y="11" width="9" height="9" fill="#FFB900"/>
+                  </svg>
+                  <span>Microsoft</span>
+                </button>
+                <button type="button" class="sso-btn" data-sso="Apple">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M16.4 12.9c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.7-2.8-.7-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4 0-.1-2.5-.9-2.5-3.4zM14.3 6.5c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z"/>
+                  </svg>
+                  <span>Apple</span>
+                </button>
+              </div>
+
+              <div class="login-divider">OR EMAIL</div>
+
+              <form id="loginDemoForm">
+                <div class="field-group">
+                  <label class="field-label" for="loginEmail">Email</label>
+                  <input class="field-input" id="loginEmail" type="email" placeholder="Email" autocomplete="username" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="loginPassword">Password</label>
+                  <div class="password-wrap">
+                    <input class="field-input" id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" />
+                    <button type="button" class="toggle-password-btn" id="togglePasswordBtn" aria-label="Show password">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                        <line x1="1" y1="1" x2="23" y2="23"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="login-meta-row">
+                  <label class="remember-label">
+                    <input type="checkbox" id="rememberMe" />
+                    <span>Remember me</span>
+                  </label>
+                  <a href="https://www.nebaa.org/Sys/ResetPasswordRequest" target="_blank" rel="noopener">Forgot password</a>
+                </div>
+                <button type="submit" class="login-submit-btn">Log in</button>
+              </form>
+              <p class="login-demo-note" id="loginDemoNote">Static prototype preview — live authentication connects directly to Wild Apricot SSO &amp; member accounts.</p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+            aria-label="Open navigation menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Instrument Navy Navigation Bar (All 10 items in exact order) -->
+    <nav class="primary-nav" aria-label="Main navigation">
+      <div class="container">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item has-dropdown is-active">
+            <a class="nav-link" href="about.html">
+              <span>About</span>
+              <span aria-hidden="true">▾</span>
+            </a>
+            <ul class="nav-dropdown">
+              <li><a href="board.html">Board of Directors</a></li>
+              <li><a href="committees.html">Committees</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="partners.html">2026 Partners</a></li>
+          <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="golf.html">Golf Tournament</a></li>
+          <li class="nav-item has-dropdown">
+            <a class="nav-link" href="scholarships.html">
+              <span>Scholarships</span>
+              <span aria-hidden="true">▾</span>
+            </a>
+            <ul class="nav-dropdown">
+              <li><a href="academic.html">Academic</a></li>
+              <li><a href="flight-training.html">Flight Training</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="join.html">Join NeBAA</a></li>
+          <li class="nav-item"><a class="nav-link" href="donations.html">Partnerships/Donations</a></li>
+          <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+          <li class="nav-item"><a class="nav-link" href="affiliate-links.html">Affiliate Links</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul class="mobile-nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li class="is-active">
+          <a href="about.html">About</a>
+          <ul class="mobile-subnav">
+            <li><a href="board.html">Board of Directors</a></li>
+            <li><a href="committees.html">Committees</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </li>
+        <li><a href="partners.html">2026 Partners</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="golf.html">Golf Tournament</a></li>
+        <li>
+          <a href="scholarships.html">Scholarships</a>
+          <ul class="mobile-subnav">
+            <li><a href="academic.html">Academic</a></li>
+            <li><a href="flight-training.html">Flight Training</a></li>
+          </ul>
+        </li>
+        <li><a href="join.html">Join NeBAA</a></li>
+        <li><a href="donations.html">Partnerships/Donations</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="affiliate-links.html">Affiliate Links</a></li>
+      </ul>
+    </div>
+  </header>
+  <main class="main-content">
+    <section class="container page-subheader">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="about.html">About</a>
+        <span aria-hidden="true">/</span>
+        <span>Board of Directors</span>
+      </nav>
+      <div class="page-title-row">
+        <div>
+          <h1 class="heading-xl">Meet our Board of Directors</h1>
+          <p class="page-subtitle">Volunteer leaders from corporate flight departments, MROs, FBOs, and aviation service organizations across Nebraska.</p>
+        </div>
+        <a class="btn-outline" href="committees.html">View Committees →</a>
+      </div>
+    </section>
+
+    <section class="container page-section section-stack">
+      <div>
+        <div class="board-section-head">
+          <h2>Executive Officers</h2>
+          <span class="count-pill">04 OFFICERS</span>
+        </div>
+        <div class="board-grid">
+        <article class="card board-card">
+          <div class="board-photo"><img src="https://www.nebaa.org/resources/Pictures/Lee%20Bowes%20Headshot.jpg" alt="Lee Bowes, NeBAA President" loading="lazy" /></div>
+          <div class="board-meta">
+            <div class="board-name-row">
+              <h3 class="board-name">Lee Bowes</h3>
+              <span class="role-pill">President</span>
+            </div>
+            <div class="copy-exec"><p class="board-bio">Lee was born into aviation, spending many summers of his youth driving go-karts on the KLNK ramp and supporting Midwest Aerobatic Club airshows in the region with his father, Ed. Lee holds a Commercial rating and has over 100 skydives. He has been with Duncan Aviation for more than 25 years, serving in roles including marketing, component sales, Regional Manager for the Southwest US, and today as Regional Manager for the Central US. Aside from aviation, Lee is an active musician, auto racer, and enjoys life with his wife, Michelle, and their two boys.</p></div><div class="copy-orig"><p class="board-bio">Lee was born into aviation, spending many summers of his youth driving go karts on the KLNK ramp, and supporting Midwest Aerobatic Club airshows in the region with his father Ed. Lee holds a Commercial rating and has over 100 skydives. He has been with Duncan Aviation for more than 25 years, serving in roles including marketing, components sales, Regional Manager for the Southwest US, and today is the Regional Manager for the Central US. Aside from aviation, Lee is an active musician, auto racer, and enjoys life with his wife, Michelle, and their two boys.</p></div>
+          </div>
+        </article>
+        <article class="card board-card">
+          <div class="board-photo"><img src="https://www.nebaa.org/resources/Pictures/Ray_Bennett.jpg" alt="Ray Bennett, NeBAA Vice President" loading="lazy" /></div>
+          <div class="board-meta">
+            <div class="board-name-row">
+              <h3 class="board-name">Ray Bennett</h3>
+              <span class="role-pill">Vice President</span>
+            </div>
+            <div class="copy-exec"><p class="board-bio">Ray has 34 years of aviation sales experience and is currently Vice President of Aircraft Management Sales with Executive Jet Management (EJM). He has served in sales and sales management roles for avionics manufacturers, fractional aircraft companies, aircraft OEMs, aircraft parts distributors, and aircraft management organizations. Ray grew up in an aviation family in Omaha, NE, is a graduate of Nebraska Wesleyan University, and holds Multi-Engine Commercial pilot, certified Drone Pilot, Certified Safety Manager, Certified Business Aircraft Scheduler, and Certified Aviation Manager (CAM) credentials. In his spare time, he enjoys cycling (motorized and pedal), cooking, hockey, golfing, and spending time with his grandchildren.</p></div><div class="copy-orig"><p class="board-bio">Ray has 34 years of aviation sales experience and is currently the Vice President of Aircraft Management Sales with Executive Jet Management (EJM).  He has been in Sales and Sales Management roles for Avionic Manufacturers, Fractional Aircraft Companies, Aircraft OEM’s, Aircraft Parts Distribution and Aircraft Management organizations. Ray grew up in an aviation-based family in Omaha, NE, and is a graduate of Nebraska Wesleyan University, and is a Multi Engine Commercial pilot, certified Drone Pilot, Certified Safety Manager, Certified Business Aircraft Schedulers and a Certified Aviation Manager (CAM).  In his spare time, he enjoys cycling (motorized and pedal), cooking, hockey, golfing, and spending time with his grandchildren.</p></div>
+          </div>
+        </article>
+        <article class="card board-card">
+          <div class="board-photo"><img src="https://www.nebaa.org/resources/Pictures/Board%20Member%20photos/MWhite.jpg" alt="Michael White, NeBAA Treasurer" loading="lazy" /></div>
+          <div class="board-meta">
+            <div class="board-name-row">
+              <h3 class="board-name">Michael White</h3>
+              <span class="role-pill">Treasurer</span>
+            </div>
+            <div class="copy-exec"><p class="board-bio">Michael, an Oklahoma native, brings extensive business aviation experience that began right here in Nebraska. He first joined NeBAA as Golf Chairman in 2010 and has served on the board since 2012. A graduate of Spartan School of Aeronautics, Michael holds a Bachelor of Business degree and a degree in Aviation Science. Today, he serves Midwest Aviation as a Captain and Operations Manager. Michael, his wife Gillian, and their two children, Morgan and Madelyn, live in Omaha, NE.</p></div><div class="copy-orig"><p class="board-bio">Michael, an Oklahoma native, has more than 10 years of Business Aviation experience that all began right here in Nebraska. He started with NeBAA as Golf Chairman in 2010 and has served on the board since 2012. Mr. White has a Bachelors of Business, a degree in Aviation Science, and graduated from Spartan School of Aeronautics to launch his aviation career. Currently, Michael works for Midwest Aviation as a Captain and Operations Manager. Michael, his wife Gillian and 2 children, Morgan and Madelyn live in Omaha, NE.</p></div>
+          </div>
+        </article>
+        <article class="card board-card">
+          <div class="board-photo"><img src="https://www.nebaa.org/resources/Pictures/Selfie.jpg" alt="Karly Idle, NeBAA Secretary" loading="lazy" /></div>
+          <div class="board-meta">
+            <div class="board-name-row">
+              <h3 class="board-name">Karly Idle</h3>
+              <span class="role-pill">Secretary</span>
+            </div>
+            <div class="copy-exec"><p class="board-bio">Karly grew up in Plattsmouth, NE, the daughter of Air Force parents. She learned to fly during her senior year of high school and continued her flight training through the University of Nebraska at Omaha&#x27;s Aviation Institute, graduating in 2008. Marrying a fellow aviation enthusiast, she moved to Atlanta and worked as a ramp tower controller for three years at Hartsfield-Jackson Atlanta International Airport while her husband worked in Airport Operations. Wanting to return home to Nebraska, Karly joined Conagra Brands&#x27; corporate flight department at KOMA in 2015, where she continues to serve as their Scheduler. She lives in Bellevue, NE with her husband, Justin, and their two children, Asher and Allyson.</p></div><div class="copy-orig"><p class="board-bio">Karly grew up in Plattsmouth, NE, the daughter of Air Force parents.  She learned to fly her senior year of high school and continued her flight training through college at the University of Nebraska at Omaha’s Aviation Institute.  Karly graduated in 2008 and has been working in the aviation industry ever since.  Marrying a fellow aviation enthusiast, she moved to Atlanta and worked as a ramp tower controller for 3 years at Hartsfield-Jackson Atlanta International Airport while her husband worked in Airport Operations.  Wanting to return to her home state, Karly was offered a job in 2015 with the Conagra Brands corporate flight department at KOMA where she continues to work as their Scheduler.  She currently lives in Bellevue, NE with her husband, Justin, and their two children, Asher and Allyson.</p></div>
+          </div>
+        </article>
+        </div>
+      </div>
+
+      <div>
+        <div class="board-section-head">
+          <h2>Board Members</h2>
+          <span class="count-pill">07 DIRECTORS</span>
+        </div>
+        <div class="board-grid">
+        <article class="card board-card">
+          <div class="board-photo"><img src="https://www.nebaa.org/resources/Pictures/Board%20Member%20photos/PHiggins.jpg" alt="Paul Higgins, NeBAA Board Member" loading="lazy" /></div>
+          <div class="board-meta">
+            <div class="board-name-row">
+              <h3 class="board-name">Paul Higgins</h3>
+              
+            </div>
+            <div class="copy-exec"><p class="board-bio">Paul grew up on a ranch near Valentine, NE, and attended Embry-Riddle Aeronautical University in Prescott, AZ, earning his aviation degree and multiple ratings. He has worked as a flight instructor and corporate pilot for several Nebraska companies, including Trego/Dugan Aviation in North Platte, the former NBC Bank in Lincoln, and Ameritas Life Insurance Corp. Today, Paul is based with Duncan Aviation in Lincoln as a Captain flying Citation Excels and a Falcon 50. He and his wife, Jodie, have three children and are active in their church and schools. Paul enjoys hunting, fishing, and spending time outdoors.</p></div><div class="copy-orig"><p class="board-bio">Paul grew up on a ranch near Valentine NE.  He attended Embry-Riddle in Prescott, AZ where he received his aviation degree and multiple ratings.  Paul has worked as a flight instructor and/or corporate pilot for several Nebraska companies including Trego/Dugan Aviation in North Platte, the former NBC Bank in Lincoln and Ameritas Life Insurance Corp.. He currently is employed by Duncan Aviation in Lincoln, as a Captain flying Citation Excels and a Falcon 50.  His family consists of wife, Jodie, and three children. The family is active in their church and the children’s schools. Paul enjoys spending time outdoors, hunting and fishing.</p></div>
+          </div>
+        </article>
+        <article class="card board-card">
+          <div class="board-photo"><img src="https://www.nebaa.org/resources/Pictures/Board%20Member%20photos/zach_1.jpg" alt="Zach Thompson, NeBAA Board Member" loading="lazy" /></div>
+          <div class="board-meta">
+            <div class="board-name-row">
+              <h3 class="board-name">Zach Thompson</h3>
+              
+            </div>
+            <div class="copy-exec"><p class="board-bio">Trego/Dugan Aviation of Grand Island Inc. Based in Grand Island, Thompson leads a team providing full-service aviation maintenance, fueling, and airline ground handling. Before joining Trego/Dugan in 2005, he spent four years as a mechanic with Duncan Aviation in Lincoln and three years maintaining Great Lakes Airlines&#x27; fleet in Grand Island. His career began in 1994 rebuilding agricultural aircraft with Hershey Flying Service while in high school, before earning an Associate of Applied Aviation degree with highest honors from Spartan College of Aeronautics (1999) and a Bachelor&#x27;s of Business Management from Bellevue University.</p><p class="board-bio">An FAA Airframe &amp; Powerplant mechanic with Inspection Authorization and a private pilot&#x27;s license, Zach has overseen major repairs, upgrades, and aircraft transactions across a wide range of general aviation aircraft. At Trego/Dugan, he advanced from shop foreman to Vice President / Director of Maintenance and Accountable Manager for TDA&#x27;s FAR Part 145 repair station in Grand Island. Zach and his wife, Marcy, have four children, are active members of Third City Christian Church, and enjoy camping, flying, hunting, and family activities.</p></div><div class="copy-orig"><p class="board-bio">Trego/Dugan Aviation of Grand Island Inc.. Based in Grand Island, Thompson manages a team that provides all aspects of aviation services including maintenance, aircraft fueling and airline ground handling.Before joining the Trego-Dugan team in 2005, Thompson worked for Duncan Aviation in Lincoln. He was a mechanic with Duncan for four years and worked with Great Lakes Airlines in Grand Island for three years maintaining its fleet of aircrafts.His career in aviation began in 1994 when he started rebuilding agricultural aircrafts with Hershey Flying Service while still in high school. He attended Spartan College of Aeronautics in Tulsa, Oklahoma. Thompson graduated in 1999 with highest honors and an Associate of Applied Aviation degree. He has a Bachelors of Business Management  degree from Bellevue University. In his 20 years of aviation, Thompson has worked extensively on a diversified assortment of general aviation aircraft. He has been involved with buying and selling aircraft, major repairs and upgrades and alterations on aircraft. He has an FAA airframe and power plant license with an inspection authorization endorsement. Thompson also has his private pilot’s license.In his time with Trego-Dugan, Thompson has advanced from shop foreman to vice president/director of maintenance in Grand Island, the company’s largest facility. He is also accountable manager for TDA’s FAR Part 145 repair station in Grand Island.Thompson and his wife, Marcy, have four children. He enjoys camping, flying, hunting and family activities. They are active members of Third City Christian Church. Thompson is past master of Platte Valley Masonic Lodge and a member of Central Nebraska Shrine Club.</p></div>
+          </div>
+        </article>
+        <article class="card board-card">
+          <div class="board-photo"><img src="https://www.nebaa.org/resources/Pictures/Foersch,%20Brian%20-%20FOERB.jpg" alt="Brian Foersch, NeBAA Board Member" loading="lazy" /></div>
+          <div class="board-meta">
+            <div class="board-name-row">
+              <h3 class="board-name">Brian Foersch</h3>
+              
+            </div>
+            <div class="copy-exec"><p class="board-bio">Brian&#x27;s path in aviation began with his service in the United States Marine Corps, working on KC-130J aircraft. He has been with Duncan Aviation for 13 years—starting in the Engine Line before transitioning into Airframe sales—and today serves as a Bombardier Airframe Service Sales Representative supporting Globals and Challengers. Brian values the relationships and teamwork that define business aviation. Outside of work, he stays busy with his wife, Julia, and their three children—Layla, Dylan, and Ryleigh—attending baseball games and dance events.</p></div><div class="copy-orig"><p class="board-bio">Brian&#x27;s path in aviation began with his service in the United States Marine Corps, where he worked on KC-130J aircraft. He has been with Duncan Aviation for 13 years, starting in Engine Line before transitioning into Airframe sales. Today, Brian serves as a Bombardier Airframe Service Sales Representative, supporting Globals and Challengers.  Brian values the relationships and teamwork that define the aviation community and enjoys being part of an industry.  Outside of aviation, Brian stays busy with his Wife Julia and three children — Layla, Dylan, and Ryleigh — spending much of his time at baseball fields and dance events with his family</p></div>
+          </div>
+        </article>
+        <article class="card board-card">
+          <div class="board-photo"><img src="https://www.nebaa.org/resources/Pictures/Board%20Member%20photos/Cody%20Oshel.jpg" alt="Cody Oshel, NeBAA Board Member" loading="lazy" /></div>
+          <div class="board-meta">
+            <div class="board-name-row">
+              <h3 class="board-name">Cody Oshel</h3>
+              
+            </div>
+            <div class="copy-exec"><p class="board-bio">Cody Oshel grew up on a farm outside Fremont and built his career in Omaha after graduating from the UNO Aviation program in 2007. Following flight instruction, contract flying for Pamida in the MU-2, line service at TAC Air, and charter flying at Advanced Air, Cody joined Pinnacle Bank&#x27;s flight department in 2013. Cody and his wife, Jessica, enjoy camping and exploring the outdoors with their daughter and son; his hobbies include kayaking, fishing, woodworking, and competition BBQ.</p></div><div class="copy-orig"><p class="board-bio">Cody Oshel grew up on a farm outside of Fremont and has been in Omaha throughout his aviation career, graduating from the UNO Aviation program in 2007.  After college, he pursued aviation through flight instructing in Omaha, contract flying for Pamida in the MU-2, and as a lineman at TAC Air.  By 2012 Cody was flying charter at Advanced Air, and after a year of charter he acquired his current position at Pinnacle Bank, where he has been flying since 2013.  Cody and his wife Jessica enjoy time with their daughter and son by camping and exploring the outdoors.  His hobbies include kayaking, fishing, camping, woodworking, and competition BBQ.</p></div>
+          </div>
+        </article>
+        <article class="card board-card">
+          <div class="board-photo"><img src="https://www.nebaa.org/resources/Pictures/Christopher%20Digerness.png" alt="Christopher Digerness, NeBAA Board Member" loading="lazy" /></div>
+          <div class="board-meta">
+            <div class="board-name-row">
+              <h3 class="board-name">Christopher Digerness</h3>
+              
+            </div>
+            <div class="copy-exec"><p class="board-bio">Chris was born in Alabama and spent most of his formative years in Canada, where he developed a lifelong passion for aviation. Across Part 135 and Part 91 operations, he has served as Line Captain, Director of Safety, Chief Pilot, and Director of Operations—leading UltraAir in Omaha, NE through IS-BAO Stage 3 and ARGUS certification, and mentoring emerging pilots as a Training Captain and Check Airman.</p><p class="board-bio">Presently, Chris flies as a Captain for Union Pacific Railroad and holds type ratings in the Falcon 2000 EASy and numerous Learjets. He resides in Omaha with his wife and two dogs.</p></div><div class="copy-orig"><p class="board-bio">Chris was born in Alabama but spent most of his formative years in Canada where he developed a passion for aviation. Throughout his career in part 135 and 91 operations, Chris has held the positions of Line Captain, Director of Safety, Chief Pilot and Director of Operations. During his tenure as Director of Operations at UltraAir in Omaha, NE he was directly responsible for meeting ISBAO Stage 3 and Argus Certification requirements. Chris also enjoyed the opportunity to invest in the next generation of Pilots as a Training Captain and Check Airman.</p><p class="board-bio">Presently he works as a Captain for Union Pacific Railroad.  Chris is type rated in the Falcon 2000 EASy and numerous Learjets. He currently resides in Omaha with his wife and two dogs.</p></div>
+          </div>
+        </article>
+        <article class="card board-card">
+          <div class="board-photo"><img src="https://www.nebaa.org/resources/Pictures/Eric3.jpg" alt="Eric Perez, NeBAA Board Member" loading="lazy" /></div>
+          <div class="board-meta">
+            <div class="board-name-row">
+              <h3 class="board-name">Eric Perez</h3>
+              
+            </div>
+            <div class="copy-exec"><p class="board-bio">Eric was born in Downey, CA, and raised in Omaha, NE. After graduating from Spartan College of Aeronautics, he began his career working on piston aircraft at Millard Airport before joining Duncan Aviation&#x27;s turbine engine department in Lincoln, NE. Currently, Eric serves with Union Pacific Railroad Flight Operations as a Senior Supervisor and Aviation Safety Officer. He enjoys spending time with his wife and three children along with camping, fishing, and golfing.</p></div><div class="copy-orig"><p class="board-bio">Eric was born in Downey, CA, but raised in Omaha, NE. His aviation career began with his graduation from Spartan College of Aeronautics, leading him to work at a small airport in Millard, NE, where he focused on small piston aircraft. After his time at Millard Airport, he joined Duncan Aviation in Lincoln, NE, in the turbine engine department. Currently, Eric works for Union Pacific Railroad Flight Operations as a Sr. Supervisor and Aviation Safety Officer. Eric enjoys spending time with his wife and three children, as well as camping, fishing, and golfing.</p></div>
+          </div>
+        </article>
+        <article class="card board-card">
+          <div class="avatar-monogram" aria-label="Jeff Schlickbernd monogram avatar"><span>JS</span><span>DIRECTOR</span></div>
+          <div class="board-meta">
+            <div class="board-name-row">
+              <h3 class="board-name">Jeff Schlickbernd</h3>
+              
+            </div>
+            <div class="copy-exec"><p class="board-bio">Jeff grew up on a farm near Beemer, Nebraska, and moved to Omaha to pursue his aviation career. He graduated from Iowa Western Community College&#x27;s Aviation Maintenance program in 2003 and earned a Bachelor&#x27;s degree in Business Analysis and Management from Bellevue University. Beginning as a technician at Duncan Aviation, he went on to hold maintenance roles with StandardAero, TechnicAir, and UltraAir before serving as Director of Aviation &amp; Maintenance for Legacy Air.</p><p class="board-bio">Outside of work, Jeff enjoys hiking, camping, boating, and firing up the BBQ. He lives in Bennington, Nebraska, with his wife and their three children.</p></div><div class="copy-orig"><p class="board-bio">Jeff grew up on a farm near Beemer, Nebraska, and moved to Omaha to pursue his aviation career. He graduated from the Aviation Maintenance program at Iowa Western Community College in 2003, and later earned a Bachelor&#x27;s degree in Business Analysis and Management from Bellevue University. Jeff began his aviation career as a technician with Duncan Aviation and has since gained experience working with companies such as StandardAero, TechnicAir, and UltraAir. Today, he serves as the Director of Aviation &amp; Maintenance for Legacy Air, where he oversees operations.</p><p class="board-bio">Outside of work, Jeff enjoys spending time outdoors—whether it&#x27;s hiking, camping, boating, or firing up the BBQ. He lives in Bennington, Nebraska, with his wife and their three children.</p></div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-org">
+            <span class="copy-exec">Nebraska Business Aviation Association, a 501(c)(6) nonprofit organization. P.O. Box 8524, Omaha, NE 68108</span><span class="copy-orig">Nebraska Business Aviation Association a 501(c)6 non-profit organization. P.O. Box 8524 Omaha, NE  68108</span>
+          </p>
+          <p class="footer-copy">
+            <span class="copy-exec">Copyright 2020–2026 NeBAA. All Rights Reserved.</span><span class="copy-orig">Copyright 2020 NeBAA.  All Rights Reserved.</span>
+          </p>
+        </div>
+
+        <div>
+          <div class="social-row">
+            <a class="social-btn" href="https://www.facebook.com/nebraskabusinessaviation/" target="_blank" rel="noopener" aria-label="NeBAA on Facebook">f</a>
+            <a class="social-btn" href="https://x.com/wildapricot" target="_blank" rel="noopener" title="Currently links to Wild Apricot on live site — flagged in copy-edits.md" aria-label="NeBAA on X">𝕏</a>
+            <a class="social-btn" href="https://www.linkedin.com/in/nebraska-business-aviation-association-b49229153/" target="_blank" rel="noopener" aria-label="NeBAA on LinkedIn">in</a>
+          </div>
+          <form class="search-form" action="https://www.nebaa.org/Sys/Search" method="get" target="_blank">
+            <label class="sr-only" for="siteSearchInput">Search NeBAA website</label>
+            <input class="search-input" id="siteSearchInput" name="searchString" type="search" placeholder="Search NeBAA..." />
+            <button class="search-btn" type="submit" aria-label="Search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="wa-strip">
+      <div class="container wa-strip-inner">
+        <span>Powered by <a href="http://www.wildapricot.com" target="_blank" rel="noopener">Wild Apricot</a> Membership Software</span>
+        <span>SWISS FLIGHT-DECK · PROTOTYPE</span>
+      </div>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>

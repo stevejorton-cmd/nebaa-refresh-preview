@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-palette="crimson">
+<html lang="en" data-palette="crimson" data-copy-mode="exec">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nebraska Business Aviation Association — Upcoming Events Prototype</title>
+  <title>Nebraska Business Aviation Association — Upcoming Events</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B192C'/%3E%3Ccircle cx='24' cy='8' r='4' fill='%23B41E3A'/%3E%3Ctext x='6' y='22' fill='%23FFFFFF' font-family='sans-serif' font-size='14' font-weight='700'%3EN%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,7 +16,7 @@
     <div class="container preview-bar-inner">
       <div class="preview-badge">
         <span class="beacon-dot" aria-hidden="true"></span>
-        <span>NEBAA PROTOTYPE · EVENTS VIEW</span>
+        <span id="previewBadgeText">NEBAA PROTOTYPE · EVENTS</span>
       </div>
       <div class="preview-controls">
         <div class="segmented" role="group" aria-label="Color palette">
@@ -24,16 +24,33 @@
           <button type="button" data-palette-btn="blue">Avionics Blue</button>
           <button type="button" data-palette-btn="brass">Navy &amp; Brass</button>
         </div>
-        <div class="segmented" role="group" aria-label="Prototype pages">
-          <a href="index.html">Homepage</a>
-          <a href="events.html" class="is-active">Events</a>
+        <label class="sr-only" for="previewPageSelect">Jump to page</label>
+        <select class="preview-select" id="previewPageSelect" aria-label="Jump to prototype page">
+            <option value="index.html">Home</option>
+            <option value="about.html">About</option>
+            <option value="board.html">Board of Directors</option>
+            <option value="committees.html">Committees</option>
+            <option value="contact.html">Contact Us</option>
+            <option value="partners.html">2026 Partners</option>
+            <option value="events.html" selected>Events</option>
+            <option value="golf.html">Golf Tournament</option>
+            <option value="scholarships.html">Scholarships</option>
+            <option value="academic.html">Academic Scholarship</option>
+            <option value="flight-training.html">Flight Training Scholarship</option>
+            <option value="join.html">Join NeBAA</option>
+            <option value="donations.html">Partnerships / Donations</option>
+            <option value="news.html">News</option>
+            <option value="affiliate-links.html">Affiliate Links</option>
+        </select>
+        <div class="segmented" role="group" aria-label="Copy comparison mode">
+          <button type="button" id="btnExecCopy" class="is-active">Executive Copy</button>
+          <button type="button" id="btnOrigCopy">Original Copy</button>
         </div>
-        <a class="preview-live-link" href="https://www.nebaa.org/Events" target="_blank" rel="noopener">Live Events Page ↗</a>
+        <a class="preview-live-link" id="previewLiveLink" href="https://www.nebaa.org/Events" target="_blank" rel="noopener">Live Page ↗</a>
         <button type="button" class="preview-close" id="closePreviewBar" aria-label="Hide preview bar">×</button>
       </div>
     </div>
   </div>
-
   <!-- 1. Crisp White Prominent Brand Bar -->
   <header class="site-header">
     <div class="brand-bar">
@@ -53,6 +70,7 @@
         </a>
 
         <div class="header-actions">
+          <!-- Wild Apricot Login Widget (Google / Microsoft / Apple / Password) -->
           <div class="login-wrap" id="loginWrap">
             <button
               type="button"
@@ -73,23 +91,59 @@
                 <span class="login-popover-title">MEMBER ACCESS</span>
                 <span class="login-popover-badge">WILD APRICOT</span>
               </div>
+
               <div class="sso-grid">
-                <button type="button" class="sso-btn" data-sso="Google">Google</button>
-                <button type="button" class="sso-btn" data-sso="Microsoft">Microsoft</button>
-                <button type="button" class="sso-btn" data-sso="Apple">Apple</button>
+                <button type="button" class="sso-btn" data-sso="Google">
+                  <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
+                    <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.4 7.3 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.3C.5 8.2 0 10.1 0 12s.5 3.8 1.3 5.4l4-3.1z"/>
+                    <path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.5C18 1.2 15.2 0 12 0 7.3 0 3.3 2.6 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/>
+                  </svg>
+                  <span>Google</span>
+                </button>
+                <button type="button" class="sso-btn" data-sso="Microsoft">
+                  <svg width="14" height="14" viewBox="0 0 21 21" aria-hidden="true">
+                    <rect x="1" y="1" width="9" height="9" fill="#F25022"/>
+                    <rect x="11" y="1" width="9" height="9" fill="#7FBA00"/>
+                    <rect x="1" y="11" width="9" height="9" fill="#00A4EF"/>
+                    <rect x="11" y="11" width="9" height="9" fill="#FFB900"/>
+                  </svg>
+                  <span>Microsoft</span>
+                </button>
+                <button type="button" class="sso-btn" data-sso="Apple">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M16.4 12.9c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.7-2.8-.7-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4 0-.1-2.5-.9-2.5-3.4zM14.3 6.5c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z"/>
+                  </svg>
+                  <span>Apple</span>
+                </button>
               </div>
+
               <div class="login-divider">OR EMAIL</div>
+
               <form id="loginDemoForm">
                 <div class="field-group">
                   <label class="field-label" for="loginEmail">Email</label>
-                  <input class="field-input" id="loginEmail" type="email" placeholder="Email" />
+                  <input class="field-input" id="loginEmail" type="email" placeholder="Email" autocomplete="username" />
                 </div>
                 <div class="field-group">
                   <label class="field-label" for="loginPassword">Password</label>
-                  <input class="field-input" id="loginPassword" type="password" placeholder="Password" />
+                  <div class="password-wrap">
+                    <input class="field-input" id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" />
+                    <button type="button" class="toggle-password-btn" id="togglePasswordBtn" aria-label="Show password">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                        <line x1="1" y1="1" x2="23" y2="23"/>
+                      </svg>
+                    </button>
+                  </div>
                 </div>
                 <div class="login-meta-row">
-                  <label class="remember-label"><input type="checkbox" /> <span>Remember me</span></label>
+                  <label class="remember-label">
+                    <input type="checkbox" id="rememberMe" />
+                    <span>Remember me</span>
+                  </label>
                   <a href="https://www.nebaa.org/Sys/ResetPasswordRequest" target="_blank" rel="noopener">Forgot password</a>
                 </div>
                 <button type="submit" class="login-submit-btn">Log in</button>
@@ -98,7 +152,14 @@
             </div>
           </div>
 
-          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+            aria-label="Open navigation menu"
+          >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -109,53 +170,72 @@
       </div>
     </div>
 
-    <!-- 2. Instrument Navy Navigation Bar (Events active) -->
+    <!-- 2. Instrument Navy Navigation Bar (All 10 items in exact order) -->
     <nav class="primary-nav" aria-label="Main navigation">
       <div class="container">
         <ul class="nav-list">
           <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
           <li class="nav-item has-dropdown">
-            <a class="nav-link" href="https://www.nebaa.org/About" target="_blank" rel="noopener"><span>About</span> <span aria-hidden="true">▾</span></a>
+            <a class="nav-link" href="about.html">
+              <span>About</span>
+              <span aria-hidden="true">▾</span>
+            </a>
             <ul class="nav-dropdown">
-              <li><a href="https://www.nebaa.org/board" target="_blank" rel="noopener">Board of Directors</a></li>
-              <li><a href="https://www.nebaa.org/Comittees" target="_blank" rel="noopener">Committees</a></li>
-              <li><a href="https://www.nebaa.org/Contact" target="_blank" rel="noopener">Contact Us</a></li>
+              <li><a href="board.html">Board of Directors</a></li>
+              <li><a href="committees.html">Committees</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
             </ul>
           </li>
-          <li class="nav-item"><a class="nav-link" href="https://www.nebaa.org/Partners" target="_blank" rel="noopener">2026 Partners</a></li>
+          <li class="nav-item"><a class="nav-link" href="partners.html">2026 Partners</a></li>
           <li class="nav-item is-active"><a class="nav-link" href="events.html">Events</a></li>
-          <li class="nav-item"><a class="nav-link" href="https://www.nebaa.org/golf" target="_blank" rel="noopener">Golf Tournament</a></li>
+          <li class="nav-item"><a class="nav-link" href="golf.html">Golf Tournament</a></li>
           <li class="nav-item has-dropdown">
-            <a class="nav-link" href="https://www.nebaa.org/scholarships" target="_blank" rel="noopener"><span>Scholarships</span> <span aria-hidden="true">▾</span></a>
+            <a class="nav-link" href="scholarships.html">
+              <span>Scholarships</span>
+              <span aria-hidden="true">▾</span>
+            </a>
             <ul class="nav-dropdown">
-              <li><a href="https://www.nebaa.org/Academic" target="_blank" rel="noopener">Academic</a></li>
-              <li><a href="https://www.nebaa.org/Flight-Training" target="_blank" rel="noopener">Flight Training</a></li>
+              <li><a href="academic.html">Academic</a></li>
+              <li><a href="flight-training.html">Flight Training</a></li>
             </ul>
           </li>
-          <li class="nav-item"><a class="nav-link" href="https://www.nebaa.org/join" target="_blank" rel="noopener">Join NeBAA</a></li>
-          <li class="nav-item"><a class="nav-link" href="https://www.nebaa.org/Donations" target="_blank" rel="noopener">Partnerships/Donations</a></li>
-          <li class="nav-item"><a class="nav-link" href="https://www.nebaa.org/News" target="_blank" rel="noopener">News</a></li>
-          <li class="nav-item"><a class="nav-link" href="https://www.nebaa.org/Affiliate-Links" target="_blank" rel="noopener">Affiliate Links</a></li>
+          <li class="nav-item"><a class="nav-link" href="join.html">Join NeBAA</a></li>
+          <li class="nav-item"><a class="nav-link" href="donations.html">Partnerships/Donations</a></li>
+          <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+          <li class="nav-item"><a class="nav-link" href="affiliate-links.html">Affiliate Links</a></li>
         </ul>
       </div>
     </nav>
 
+    <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobileDrawer">
       <ul class="mobile-nav-list">
         <li><a href="index.html">Home</a></li>
-        <li><a href="https://www.nebaa.org/About" target="_blank" rel="noopener">About</a></li>
-        <li><a href="https://www.nebaa.org/Partners" target="_blank" rel="noopener">2026 Partners</a></li>
+        <li>
+          <a href="about.html">About</a>
+          <ul class="mobile-subnav">
+            <li><a href="board.html">Board of Directors</a></li>
+            <li><a href="committees.html">Committees</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </li>
+        <li><a href="partners.html">2026 Partners</a></li>
         <li class="is-active"><a href="events.html">Events</a></li>
-        <li><a href="https://www.nebaa.org/golf" target="_blank" rel="noopener">Golf Tournament</a></li>
-        <li><a href="https://www.nebaa.org/scholarships" target="_blank" rel="noopener">Scholarships</a></li>
-        <li><a href="https://www.nebaa.org/join" target="_blank" rel="noopener">Join NeBAA</a></li>
-        <li><a href="https://www.nebaa.org/Donations" target="_blank" rel="noopener">Partnerships/Donations</a></li>
-        <li><a href="https://www.nebaa.org/News" target="_blank" rel="noopener">News</a></li>
-        <li><a href="https://www.nebaa.org/Affiliate-Links" target="_blank" rel="noopener">Affiliate Links</a></li>
+        <li><a href="golf.html">Golf Tournament</a></li>
+        <li>
+          <a href="scholarships.html">Scholarships</a>
+          <ul class="mobile-subnav">
+            <li><a href="academic.html">Academic</a></li>
+            <li><a href="flight-training.html">Flight Training</a></li>
+          </ul>
+        </li>
+        <li><a href="join.html">Join NeBAA</a></li>
+        <li><a href="donations.html">Partnerships/Donations</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="affiliate-links.html">Affiliate Links</a></li>
       </ul>
     </div>
   </header>
-
   <main class="main-content">
     <section class="container page-subheader">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -181,8 +261,7 @@
       </div>
     </section>
 
-    <!-- List View (Default) -->
-    <section class="container">
+    <section class="container page-section">
       <div class="events-cards-stack" id="eventsListView">
         <article class="event-detail-card">
           <div class="date-tile is-primary">
@@ -251,7 +330,6 @@
         </article>
       </div>
 
-      <!-- Calendar View (Toggled) -->
       <div class="calendar-grid-panel" id="eventsCalendarView" hidden>
         <div class="calendar-months-grid">
           <div class="card cal-month-card">
@@ -288,7 +366,6 @@
         </div>
       </div>
 
-      <!-- Past Events Archive Table -->
       <section class="card past-card" aria-labelledby="pastEventsHeading">
         <div class="past-card-head">
           <h2 id="pastEventsHeading">Past Events</h2>
@@ -324,15 +401,16 @@
       </section>
     </section>
   </main>
-
   <footer class="site-footer">
     <div class="container footer-main">
       <div class="footer-grid">
         <div>
           <p class="footer-org">
-            Nebraska Business Aviation Association, a 501(c)(6) nonprofit organization. P.O. Box 8524, Omaha, NE 68108
+            <span class="copy-exec">Nebraska Business Aviation Association, a 501(c)(6) nonprofit organization. P.O. Box 8524, Omaha, NE 68108</span><span class="copy-orig">Nebraska Business Aviation Association a 501(c)6 non-profit organization. P.O. Box 8524 Omaha, NE  68108</span>
           </p>
-          <p class="footer-copy">Copyright 2020–2026 NeBAA. All Rights Reserved.</p>
+          <p class="footer-copy">
+            <span class="copy-exec">Copyright 2020–2026 NeBAA. All Rights Reserved.</span><span class="copy-orig">Copyright 2020 NeBAA.  All Rights Reserved.</span>
+          </p>
         </div>
 
         <div>
@@ -342,8 +420,8 @@
             <a class="social-btn" href="https://www.linkedin.com/in/nebraska-business-aviation-association-b49229153/" target="_blank" rel="noopener" aria-label="NeBAA on LinkedIn">in</a>
           </div>
           <form class="search-form" action="https://www.nebaa.org/Sys/Search" method="get" target="_blank">
-            <label class="sr-only" for="siteSearchInputEvents">Search NeBAA website</label>
-            <input class="search-input" id="siteSearchInputEvents" name="searchString" type="search" placeholder="Search NeBAA..." />
+            <label class="sr-only" for="siteSearchInput">Search NeBAA website</label>
+            <input class="search-input" id="siteSearchInput" name="searchString" type="search" placeholder="Search NeBAA..." />
             <button class="search-btn" type="submit" aria-label="Search">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <circle cx="11" cy="11" r="8"></circle>
@@ -362,77 +440,6 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    const previewBar = document.getElementById('previewBar');
-    const closePreviewBar = document.getElementById('closePreviewBar');
-    if (closePreviewBar && previewBar) {
-      closePreviewBar.addEventListener('click', () => { previewBar.hidden = true; });
-    }
-
-    const loginToggleBtn = document.getElementById('loginToggleBtn');
-    const loginPopover = document.getElementById('loginPopover');
-    const loginWrap = document.getElementById('loginWrap');
-    if (loginToggleBtn && loginPopover) {
-      loginToggleBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const willOpen = loginPopover.hidden;
-        loginPopover.hidden = !willOpen;
-        loginToggleBtn.setAttribute('aria-expanded', String(willOpen));
-      });
-      document.addEventListener('click', (e) => {
-        if (!loginWrap.contains(e.target)) {
-          loginPopover.hidden = true;
-          loginToggleBtn.setAttribute('aria-expanded', 'false');
-        }
-      });
-    }
-
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileDrawer = document.getElementById('mobileDrawer');
-    if (mobileMenuBtn && mobileDrawer) {
-      mobileMenuBtn.addEventListener('click', () => {
-        const open = mobileDrawer.classList.toggle('is-open');
-        mobileMenuBtn.setAttribute('aria-expanded', String(open));
-      });
-    }
-
-    // Calendar / List View Toggle
-    const viewSwitchBtn = document.getElementById('viewSwitchBtn');
-    const viewSwitchLabel = document.getElementById('viewSwitchLabel');
-    const eventsListView = document.getElementById('eventsListView');
-    const eventsCalendarView = document.getElementById('eventsCalendarView');
-    let isCalendar = false;
-
-    viewSwitchBtn.addEventListener('click', () => {
-      isCalendar = !isCalendar;
-      eventsListView.hidden = isCalendar;
-      eventsCalendarView.hidden = !isCalendar;
-      viewSwitchLabel.textContent = isCalendar ? 'Switch to List View' : 'Switch to Calendar View';
-    });
-
-    // Live 3-Palette Switcher (persists across index.html and events.html)
-    const paletteButtons = document.querySelectorAll('[data-palette-btn]');
-    function applyPalette(name) {
-      const valid = ['crimson', 'blue', 'brass'].includes(name) ? name : 'crimson';
-      document.documentElement.setAttribute('data-palette', valid);
-      paletteButtons.forEach((btn) => {
-        btn.classList.toggle('is-active', btn.dataset.paletteBtn === valid);
-      });
-      try {
-        localStorage.setItem('nebaa_palette', valid);
-      } catch (_) {}
-    }
-
-    let initialPalette = 'crimson';
-    try {
-      initialPalette = localStorage.getItem('nebaa_palette') || 'crimson';
-    } catch (_) {}
-    applyPalette(initialPalette);
-
-    paletteButtons.forEach((btn) => {
-      btn.addEventListener('click', () => applyPalette(btn.dataset.paletteBtn));
-    });
-  </script>
+  <script src="site.js"></script>
 </body>
 </html>

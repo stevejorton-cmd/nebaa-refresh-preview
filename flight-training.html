@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="crimson" data-copy-mode="exec">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nebraska Business Aviation Association — Flight Training Scholarship</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B192C'/%3E%3Ccircle cx='24' cy='8' r='4' fill='%23B41E3A'/%3E%3Ctext x='6' y='22' fill='%23FFFFFF' font-family='sans-serif' font-size='14' font-weight='700'%3EN%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Preview Toolbar -->
+  <div class="preview-bar" id="previewBar">
+    <div class="container preview-bar-inner">
+      <div class="preview-badge">
+        <span class="beacon-dot" aria-hidden="true"></span>
+        <span id="previewBadgeText">NEBAA PROTOTYPE · FLIGHT TRAINING</span>
+      </div>
+      <div class="preview-controls">
+        <div class="segmented" role="group" aria-label="Color palette">
+          <button type="button" data-palette-btn="crimson" class="is-active">Crimson</button>
+          <button type="button" data-palette-btn="blue">Avionics Blue</button>
+          <button type="button" data-palette-btn="brass">Navy &amp; Brass</button>
+        </div>
+        <label class="sr-only" for="previewPageSelect">Jump to page</label>
+        <select class="preview-select" id="previewPageSelect" aria-label="Jump to prototype page">
+            <option value="index.html">Home</option>
+            <option value="about.html">About</option>
+            <option value="board.html">Board of Directors</option>
+            <option value="committees.html">Committees</option>
+            <option value="contact.html">Contact Us</option>
+            <option value="partners.html">2026 Partners</option>
+            <option value="events.html">Events</option>
+            <option value="golf.html">Golf Tournament</option>
+            <option value="scholarships.html">Scholarships</option>
+            <option value="academic.html">Academic Scholarship</option>
+            <option value="flight-training.html" selected>Flight Training Scholarship</option>
+            <option value="join.html">Join NeBAA</option>
+            <option value="donations.html">Partnerships / Donations</option>
+            <option value="news.html">News</option>
+            <option value="affiliate-links.html">Affiliate Links</option>
+        </select>
+        <div class="segmented" role="group" aria-label="Copy comparison mode">
+          <button type="button" id="btnExecCopy" class="is-active">Executive Copy</button>
+          <button type="button" id="btnOrigCopy">Original Copy</button>
+        </div>
+        <a class="preview-live-link" id="previewLiveLink" href="https://www.nebaa.org/Flight-Training" target="_blank" rel="noopener">Live Page ↗</a>
+        <button type="button" class="preview-close" id="closePreviewBar" aria-label="Hide preview bar">×</button>
+      </div>
+    </div>
+  </div>
+  <!-- 1. Crisp White Prominent Brand Bar -->
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="container brand-bar-inner">
+        <a class="brand-lockup" href="index.html">
+          <img
+            class="brand-logo"
+            src="https://www.nebaa.org/resources/Pictures/NeBAA%20logo.jpg"
+            alt="Nebraska Business Aviation Association logo"
+            width="205"
+            height="140"
+          />
+          <div class="brand-titles">
+            <span class="brand-eyebrow">NEBRASKA BUSINESS</span>
+            <span class="brand-name">Aviation Association</span>
+          </div>
+        </a>
+
+        <div class="header-actions">
+          <!-- Wild Apricot Login Widget (Google / Microsoft / Apple / Password) -->
+          <div class="login-wrap" id="loginWrap">
+            <button
+              type="button"
+              class="login-btn"
+              id="loginToggleBtn"
+              aria-expanded="false"
+              aria-controls="loginPopover"
+            >
+              <span class="beacon-dot" aria-hidden="true"></span>
+              <span>Log in</span>
+              <svg class="login-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div class="login-popover" id="loginPopover" hidden>
+              <div class="login-popover-head">
+                <span class="login-popover-title">MEMBER ACCESS</span>
+                <span class="login-popover-badge">WILD APRICOT</span>
+              </div>
+
+              <div class="sso-grid">
+                <button type="button" class="sso-btn" data-sso="Google">
+                  <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
+                    <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.4 7.3 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.3C.5 8.2 0 10.1 0 12s.5 3.8 1.3 5.4l4-3.1z"/>
+                    <path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.5C18 1.2 15.2 0 12 0 7.3 0 3.3 2.6 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/>
+                  </svg>
+                  <span>Google</span>
+                </button>
+                <button type="button" class="sso-btn" data-sso="Microsoft">
+                  <svg width="14" height="14" viewBox="0 0 21 21" aria-hidden="true">
+                    <rect x="1" y="1" width="9" height="9" fill="#F25022"/>
+                    <rect x="11" y="1" width="9" height="9" fill="#7FBA00"/>
+                    <rect x="1" y="11" width="9" height="9" fill="#00A4EF"/>
+                    <rect x="11" y="11" width="9" height="9" fill="#FFB900"/>
+                  </svg>
+                  <span>Microsoft</span>
+                </button>
+                <button type="button" class="sso-btn" data-sso="Apple">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M16.4 12.9c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.7-2.8-.7-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4 0-.1-2.5-.9-2.5-3.4zM14.3 6.5c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z"/>
+                  </svg>
+                  <span>Apple</span>
+                </button>
+              </div>
+
+              <div class="login-divider">OR EMAIL</div>
+
+              <form id="loginDemoForm">
+                <div class="field-group">
+                  <label class="field-label" for="loginEmail">Email</label>
+                  <input class="field-input" id="loginEmail" type="email" placeholder="Email" autocomplete="username" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="loginPassword">Password</label>
+                  <div class="password-wrap">
+                    <input class="field-input" id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" />
+                    <button type="button" class="toggle-password-btn" id="togglePasswordBtn" aria-label="Show password">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                        <line x1="1" y1="1" x2="23" y2="23"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="login-meta-row">
+                  <label class="remember-label">
+                    <input type="checkbox" id="rememberMe" />
+                    <span>Remember me</span>
+                  </label>
+                  <a href="https://www.nebaa.org/Sys/ResetPasswordRequest" target="_blank" rel="noopener">Forgot password</a>
+                </div>
+                <button type="submit" class="login-submit-btn">Log in</button>
+              </form>
+              <p class="login-demo-note" id="loginDemoNote">Static prototype preview — live authentication connects directly to Wild Apricot SSO &amp; member accounts.</p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+            aria-label="Open navigation menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Instrument Navy Navigation Bar (All 10 items in exact order) -->
+    <nav class="primary-nav" aria-label="Main navigation">
+      <div class="container">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item has-dropdown">
+            <a class="nav-link" href="about.html">
+              <span>About</span>
+              <span aria-hidden="true">▾</span>
+            </a>
+            <ul class="nav-dropdown">
+              <li><a href="board.html">Board of Directors</a></li>
+              <li><a href="committees.html">Committees</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="partners.html">2026 Partners</a></li>
+          <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="golf.html">Golf Tournament</a></li>
+          <li class="nav-item has-dropdown is-active">
+            <a class="nav-link" href="scholarships.html">
+              <span>Scholarships</span>
+              <span aria-hidden="true">▾</span>
+            </a>
+            <ul class="nav-dropdown">
+              <li><a href="academic.html">Academic</a></li>
+              <li><a href="flight-training.html">Flight Training</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="join.html">Join NeBAA</a></li>
+          <li class="nav-item"><a class="nav-link" href="donations.html">Partnerships/Donations</a></li>
+          <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+          <li class="nav-item"><a class="nav-link" href="affiliate-links.html">Affiliate Links</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul class="mobile-nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li>
+          <a href="about.html">About</a>
+          <ul class="mobile-subnav">
+            <li><a href="board.html">Board of Directors</a></li>
+            <li><a href="committees.html">Committees</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </li>
+        <li><a href="partners.html">2026 Partners</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="golf.html">Golf Tournament</a></li>
+        <li class="is-active">
+          <a href="scholarships.html">Scholarships</a>
+          <ul class="mobile-subnav">
+            <li><a href="academic.html">Academic</a></li>
+            <li><a href="flight-training.html">Flight Training</a></li>
+          </ul>
+        </li>
+        <li><a href="join.html">Join NeBAA</a></li>
+        <li><a href="donations.html">Partnerships/Donations</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="affiliate-links.html">Affiliate Links</a></li>
+      </ul>
+    </div>
+  </header>
+  <main class="main-content">
+    <section class="container page-subheader">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="scholarships.html">Scholarships</a>
+        <span aria-hidden="true">/</span>
+        <span>Flight Training</span>
+      </nav>
+      <div class="page-title-row">
+        <div>
+          <h1 class="heading-xl">Flight Training &amp; Maintenance Scholarships</h1>
+          <p class="page-subtitle">Annual ATP-CTP and A&amp;P training awards presented in coordination with FlightSafety International and CAE.</p>
+        </div>
+        <a class="btn-outline" href="academic.html">Academic Scholarships →</a>
+      </div>
+    </section>
+
+    <section class="container page-section section-stack">
+      <div class="partner-logos-row">
+        <div class="partner-logo-banner">
+          <img src="https://www.nebaa.org/resources/Pictures/Logos/FSI_rgb_logosmall.jpg" alt="FlightSafety International logo" />
+          <span>TRAINING PARTNER // ATP-CTP</span>
+        </div>
+        <div class="partner-logo-banner">
+          <img src="https://www.nebaa.org/resources/Pictures/Logos/CAE%20logo.jpg" alt="CAE logo" />
+          <span>TRAINING PARTNER // PILOT &amp; MAINTENANCE</span>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-tile">
+          <span class="stat-label">Travel Reimbursement</span>
+          <span class="stat-value">Up to &#36;1,500</span>
+          <span class="stat-sub">Reimbursed upon completion</span>
+        </div>
+        <div class="stat-tile is-sky">
+          <span class="stat-label">Award Validity</span>
+          <span class="stat-value">2027 Full Year</span>
+          <span class="stat-sub">Jan 1 – Dec 31, 2027</span>
+        </div>
+        <div class="stat-tile is-navy">
+          <span class="stat-label">Course Length</span>
+          <span class="stat-value">5–7 Days</span>
+          <span class="stat-sub">Learning Center scheduling</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Deadline</span>
+          <span class="stat-value">Nov 6, 2026</span>
+          <span class="stat-sub">Requires Regular Membership</span>
+        </div>
+      </div>
+
+      <article class="card card-pad">
+        <p class="prose">
+          The <strong>Nebraska Business Aviation Association</strong>, in coordination with <strong>FlightSafety International and CAE</strong>, is announcing Annual Flight Training Scholarships as well as a Maintenance Training Scholarship (CAE only) to be awarded to a current NeBAA Member pursuing a career in Business Aviation. The <strong style="color:var(--accent);">deadline for these scholarships is November 6th, 2026.</strong>
+        </p>
+      </article>
+
+      <div class="split-50">
+        <article class="card card-pad card-grow">
+          <div>
+            <div class="card-eyebrow-row">
+              <span>OFFERING // 01</span>
+              <span class="eyebrow-accent">ATP-CTP</span>
+            </div>
+            <h2 class="heading-md">FlightSafety International's Offering</h2>
+            <p class="prose">
+              One ATP Certification Training Program, facilitated through one of FlightSafety International's Learning Centers. The courses run 5–7 days in length, and the participant is responsible for transportation to and from the training event as well as room and board. HOWEVER, upon successful completion of the course, NeBAA will reimburse the recipient for travel expenses <strong>up to <span class="copy-exec">$1,500</span><span class="copy-orig">$1500</span></strong>. Valid January 1, 2027 through December 31, 2027; NeBAA strongly recommends scheduling as soon as possible.
+            </p>
+          </div>
+          <div class="card-actions-row">
+            <a class="btn-outline" href="https://resources.flightsafety.com/atp-ctp/" target="_blank" rel="noopener">
+              <span class="copy-exec">FlightSafety International's ATP-CTP Overview →</span><span class="copy-orig">Flight Safety’s overview and course information</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="card card-pad card-grow">
+          <div>
+            <div class="card-eyebrow-row">
+              <span>OFFERING // 02</span>
+              <span class="eyebrow-accent">PILOT &amp; MAINTENANCE</span>
+            </div>
+            <h2 class="heading-md">CAE's Offerings</h2>
+            <p class="prose">
+              <span class="copy-exec">Includes one pilot training event (ATP-CTP course) and one maintenance training event (details to be determined between the recipient and CAE based on availability). Courses run 5–7 days in length, and participants cover transportation, room, and board; upon successful completion, NeBAA reimburses travel expenses up to $1,500. Valid January 1, 2027 through December 31, 2027.</span><span class="copy-orig">Includes one pilot training event and one maintenance training event (details of maintenance event to be determined). The pilot event will be an ATP-CTP training course. The courses also runs 5-7 days in length and the participant will be responsible for transportation to and from the training event as well as room and board. HOWEVER, upon successful completion of the course, NeBAA will reimburse the recipient for travel expenses up to $1500. In addition, this scholarship will be valid for a period of one year commencing January 1, 2027 through December 31, 2027. NeBAA strongly recommends scheduling the event as soon as possible. Maintenance training event to be determined between winner and CAE dependent on availability.</span>
+            </p>
+          </div>
+          <div class="card-actions-row">
+            <a class="btn-outline" href="mailto:info@nebaa.org">Please contact us regarding Maintenance scholarships →</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="notice-banner" role="note">
+        <strong>Please NOTE:</strong> The written test for both ATP-CTP flight training scholarships is <strong>NOT</strong> included. Recipients must schedule their own testing after successfully completing the course.
+      </div>
+
+      <div class="split-50">
+        <article class="card card-pad">
+          <div class="card-eyebrow-row">
+            <span>ELIGIBILITY // FLIGHT</span>
+            <span class="eyebrow-accent">MINIMUM PILOT REQUIREMENTS</span>
+          </div>
+          <h2 class="heading-md">Flight Training Scholarships</h2>
+          <p class="prose" style="margin-bottom:14px;">The applicant must hold a valid U.S. pilot certificate and meet the following minimums:</p>
+          <ul class="bullet-list">
+            <li>Multi-Engine Land / Commercial / Instrument Rating</li>
+            <li>500 HR Total Time</li>
+            <li>Additional ratings such as CFI / Multi CFI are preferred</li>
+            <li><span class="copy-exec">FAA Class II (second-class) Medical / Proof of U.S. Citizenship (valid U.S. Passport or Birth Certificate).</span><span class="copy-orig">FAA Class II (second class) Medical / Proof of US Citizenship (valid US Passport or Birth Certificate</span></li>
+          </ul>
+        </article>
+
+        <article class="card card-pad">
+          <div class="card-eyebrow-row">
+            <span>ELIGIBILITY // MAINTENANCE</span>
+            <span class="eyebrow-accent">A&amp;P TRACK</span>
+          </div>
+          <h2 class="heading-md">Maintenance Scholarship</h2>
+          <p class="prose" style="margin-bottom:14px;">Requirements for CAE Maintenance Training applicants:</p>
+          <ul class="bullet-list">
+            <li>Enrolled in an A&amp;P program.</li>
+            <li>Be within 6 months or less of final testing for an A&amp;P certificate, OR complete at least one year of training toward A&amp;P certification.</li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="card card-pad">
+        <div class="card-eyebrow-row">
+          <span>APPLICATION PACKET</span>
+          <span class="eyebrow-accent">4 REQUIRED ITEMS</span>
+        </div>
+        <h2 class="heading-md">Required Application Materials</h2>
+        <ol class="req-list">
+          <li class="req-item">
+            <span class="req-num">1</span>
+            <div>
+              At least one letter of recommendation from:
+              <ul class="bullet-list" style="margin-top:8px;">
+                <li><span class="copy-exec">a college faculty member, or</span><span class="copy-orig">a faculty member of their college experience, or</span></li>
+                <li>an employer, or</li>
+                <li>an aviation professional reference.</li>
+              </ul>
+            </div>
+            <span class="req-badge">Required</span>
+          </li>
+          <li class="req-item">
+            <span class="req-num">2</span>
+            <div>Provide a typed essay (at least 500 words) describing your flight or maintenance experience, career goals, and why you are interested in a Business and Corporate Aviation career.</div>
+            <span class="req-badge">Required</span>
+          </li>
+          <li class="req-item">
+            <span class="req-num">3</span>
+            <div>
+              Maintain NeBAA Regular Membership —
+              <span class="copy-exec"><a href="join.html">Complete the NeBAA Regular Membership application →</a></span>
+              <span class="copy-orig">To join NeBAA as a Regular Member, <a href="join.html">CLICK HERE</a></span>
+            </div>
+            <span class="req-badge">Required</span>
+          </li>
+          <li class="req-item">
+            <span class="req-num">4</span>
+            <div>Include a resume and provide current contact information (address / email / phone).</div>
+            <span class="req-badge">Required</span>
+          </li>
+        </ol>
+
+        <hr class="card-divider" />
+
+        <div class="split-50">
+          <div class="contact-block">
+            <span class="contact-block-label">ELECTRONIC SUBMISSION &amp; QUESTIONS</span>
+            <p class="prose" style="margin-bottom:12px;">
+              <span class="copy-exec">Submit application materials electronically to info@nebaa.org or direct questions to the 2027 Flight Training Scholarship Committee.</span><span class="copy-orig">Please submit application materials electronically via email HERE, or direct questions to the 2027 Flight Training Scholarship Committee.</span>
+            </p>
+            <a class="btn-amber" href="mailto:info@nebaa.org">Submit to info@nebaa.org →</a>
+          </div>
+          <div class="contact-block" style="margin-top:0;">
+            <span class="contact-block-label">MAIL APPLICATION MATERIALS TO</span>
+            <p class="prose">
+              <strong>NeBAA Scholarship Program</strong><br />
+              P.O. Box 8524<br />
+              Omaha, NE 68108
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-org">
+            <span class="copy-exec">Nebraska Business Aviation Association, a 501(c)(6) nonprofit organization. P.O. Box 8524, Omaha, NE 68108</span><span class="copy-orig">Nebraska Business Aviation Association a 501(c)6 non-profit organization. P.O. Box 8524 Omaha, NE  68108</span>
+          </p>
+          <p class="footer-copy">
+            <span class="copy-exec">Copyright 2020–2026 NeBAA. All Rights Reserved.</span><span class="copy-orig">Copyright 2020 NeBAA.  All Rights Reserved.</span>
+          </p>
+        </div>
+
+        <div>
+          <div class="social-row">
+            <a class="social-btn" href="https://www.facebook.com/nebraskabusinessaviation/" target="_blank" rel="noopener" aria-label="NeBAA on Facebook">f</a>
+            <a class="social-btn" href="https://x.com/wildapricot" target="_blank" rel="noopener" title="Currently links to Wild Apricot on live site — flagged in copy-edits.md" aria-label="NeBAA on X">𝕏</a>
+            <a class="social-btn" href="https://www.linkedin.com/in/nebraska-business-aviation-association-b49229153/" target="_blank" rel="noopener" aria-label="NeBAA on LinkedIn">in</a>
+          </div>
+          <form class="search-form" action="https://www.nebaa.org/Sys/Search" method="get" target="_blank">
+            <label class="sr-only" for="siteSearchInput">Search NeBAA website</label>
+            <input class="search-input" id="siteSearchInput" name="searchString" type="search" placeholder="Search NeBAA..." />
+            <button class="search-btn" type="submit" aria-label="Search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="wa-strip">
+      <div class="container wa-strip-inner">
+        <span>Powered by <a href="http://www.wildapricot.com" target="_blank" rel="noopener">Wild Apricot</a> Membership Software</span>
+        <span>SWISS FLIGHT-DECK · PROTOTYPE</span>
+      </div>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>
