@@ -1,15 +1,15 @@
-# NeBAA.org Full-Site Cosmetic & Copy Refresh Preview (15 Pages)
+# NeBAA.org Cosmetic Refresh & Concept Edition (15 Pages)
 
-Live interactive preview: https://stevejorton-cmd.github.io/nebaa-refresh-preview/
+- **Concept Edition (Luxury Aerospace UI):** https://stevejorton-cmd.github.io/nebaa-refresh-preview/ultra/
+- **Standard Wild Apricot Refresh (All 15 Pages):** https://stevejorton-cmd.github.io/nebaa-refresh-preview/
 
-## Interactive Preview Controls
+## Concept Edition Features (`/ultra/`)
 
-- **3-Palette Switcher** (`Crimson` | `Avionics Blue` | `Navy & Brass`): Persists across all 15 pages so you can evaluate color harmony alongside the live NeBAA logo.
-- **Executive vs. Original Copy Toggle**: Compare modernized executive wording against verbatim live site text across every refreshed page.
-- **Page Switcher & Top Navigation**: Browse all 15 original NeBAA pages directly from the Instrument Navy navigation bar, dropdowns, mobile menu, or quick jump menu.
-- **Member Login Popover & Interactive Forms**: Preview the Wild Apricot SSO / email login widget, 9-tier Membership Application, Annual Marketing Partnership checkout, Event calendar toggle, 24-partner directory spotlight, and 31-photo Golf gallery.
+- **Full-Screen Drop-Screen Menu & Login Vault:** Top-down `clip-path` curtains for all 15 pages (with a live hover preview monitor and palette/copy switches) plus Wild Apricot SSO / email sign-in.
+- **Tactile Liquid-Fill Pill Buttons & Floating Glass Pill-Dock:** Clean rounded pill buttons with smooth diagonal liquid fill and a pure-white machined crest framing the live NeBAA logo.
+- **Unified `8°` Diagonal Openings & Swipe-Away Showcase:** Swept diagonal transitions between all 15 pages paired with a touch/click swipe-away feature deck and slide-over Director Dossiers.
 
-## All 15 Refreshed Pages
+## All 15 Refreshed Standard Pages
 
 | # | Page | Live Prototype URL | Original NeBAA URL |
 | --- | --- | --- | --- |

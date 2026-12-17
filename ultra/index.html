@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="crimson" data-copy-mode="exec">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeBAA Concept — Nebraska Business Aviation Association</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23081424'/%3E%3Ccircle cx='24' cy='8' r='4' fill='%23B81D38'/%3E%3Ctext x='6' y='22' fill='%23FFFFFF' font-family='sans-serif' font-size='14' font-weight='700'%3EN%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="ultra.css" />
+</head>
+<body>
+  <!-- 8-Degree Diagonal Page Transition Curtain -->
+  <div class="diag-curtain" id="diagCurtain" aria-hidden="true">
+    <div class="diag-blade diag-blade-edge"></div>
+    <div class="diag-blade diag-blade-main"></div>
+  </div>
+
+  <!-- Floating Glass Pill-Dock Navigation -->
+  <header class="pill-dock-wrap">
+    <div class="pill-dock">
+      <a class="dock-brand" href="#home" data-route="home">
+        <span class="dock-crest">
+          <img src="https://www.nebaa.org/resources/Pictures/NeBAA%20logo.jpg" alt="NeBAA logo" width="205" height="140" />
+        </span>
+        <span class="dock-wordmark">
+          <strong>Nebraska Business Aviation</strong>
+          <span>NEBAA · CONCEPT EDITION</span>
+        </span>
+      </a>
+
+      <nav class="dock-nav" aria-label="Primary navigation">
+        <a class="dock-link is-active" href="#home" data-route="home">Home</a>
+        <a class="dock-link" href="#events" data-route="events">Events</a>
+        <a class="dock-link" href="#partners" data-route="partners">Partners</a>
+        <a class="dock-link" href="#golf" data-route="golf">Golf</a>
+        <a class="dock-link" href="#join" data-route="join">Join</a>
+      </nav>
+
+      <div class="dock-actions">
+        <a class="dock-std-link" href="../index.html">← Standard</a>
+        <button type="button" class="pill-btn pill-ghost-dark pill-sm" id="openLoginDropBtn">
+          <span class="pill-fill" aria-hidden="true"></span>
+          <span class="pill-txt">Log in</span>
+        </button>
+        <button type="button" class="pill-btn pill-primary pill-sm" id="openMenuDropBtn">
+          <span class="pill-fill" aria-hidden="true"></span>
+          <span class="pill-txt">Menu (15)</span>
+          <span class="pill-arr" aria-hidden="true">▾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Screen Drop-Screen 15-Page Navigation Curtain -->
+  <div class="drop-screen" id="dropMenu" role="dialog" aria-modal="true" aria-label="All 15 NeBAA pages">
+    <div class="container">
+      <div class="drop-head">
+        <span class="drop-title-tag">NEBAA.ORG // ALL 15 PAGES DIRECTORY</span>
+        <button type="button" class="pill-btn pill-ghost-dark pill-sm" id="closeMenuDropBtn">
+          <span class="pill-fill" aria-hidden="true"></span>
+          <span class="pill-txt">Close ×</span>
+        </button>
+      </div>
+
+      <div class="drop-menu-grid">
+        <div class="drop-routes" id="dropRoutesList"></div>
+        <aside class="drop-monitor">
+          <div class="drop-monitor-img-wrap" id="dropMonitorImgWrap">
+            <img id="dropMonitorImg" src="https://www.nebaa.org/resources/Pictures/45950183_l.jpg" alt="NeBAA preview monitor" />
+          </div>
+          <div class="drop-monitor-body">
+            <div class="drop-monitor-kicker" id="dropMonitorKicker">PAGE 01 // LIVE PREVIEW</div>
+            <h2 class="drop-monitor-title" id="dropMonitorTitle">Home</h2>
+            <p class="drop-monitor-desc" id="dropMonitorDesc">Overview, membership renewal, 2027 events, and annual charity golf.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="drop-controls-bar">
+        <div class="control-cluster">
+          <span class="control-label">PALETTE</span>
+          <div class="seg-pills" role="group" aria-label="Color palette">
+            <button type="button" class="seg-pill-btn is-active" data-palette-btn="crimson">Crimson</button>
+            <button type="button" class="seg-pill-btn" data-palette-btn="blue">Avionics Blue</button>
+            <button type="button" class="seg-pill-btn" data-palette-btn="brass">Titanium Brass</button>
+          </div>
+        </div>
+        <div class="control-cluster">
+          <span class="control-label">COPY MODE</span>
+          <div class="seg-pills" role="group" aria-label="Copy comparison mode">
+            <button type="button" class="seg-pill-btn is-active" data-copy-btn="exec">Executive Copy</button>
+            <button type="button" class="seg-pill-btn" data-copy-btn="orig">Original Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Drop-Screen Member Login Vault -->
+  <div class="drop-screen" id="dropLogin" role="dialog" aria-modal="true" aria-label="Member login vault">
+    <div class="container">
+      <div class="drop-head">
+        <span class="drop-title-tag">MEMBER ACCESS // WILD APRICOT SSO</span>
+        <button type="button" class="pill-btn pill-ghost-dark pill-sm" id="closeLoginDropBtn">
+          <span class="pill-fill" aria-hidden="true"></span>
+          <span class="pill-txt">Close ×</span>
+        </button>
+      </div>
+
+      <div class="login-vault-card">
+        <h2 style="margin:0 0 6px;font-family:var(--font-display);font-size:24px;">Member Sign In</h2>
+        <p style="margin:0;font-size:14px;color:var(--muted-on-dark);">Sign in with your linked identity provider or Wild Apricot email.</p>
+
+        <div class="sso-pill-grid">
+          <button type="button" class="sso-pill" data-vault-sso="Google">Google</button>
+          <button type="button" class="sso-pill" data-vault-sso="Microsoft">Microsoft</button>
+          <button type="button" class="sso-pill" data-vault-sso="Apple">Apple</button>
+        </div>
+
+        <div class="vault-divider">OR EMAIL</div>
+
+        <form id="vaultLoginForm">
+          <div class="dark-field">
+            <label for="vaultEmail">EMAIL</label>
+            <input class="dark-input" id="vaultEmail" type="email" placeholder="member@company.com" autocomplete="username" />
+          </div>
+          <div class="dark-field">
+            <label for="vaultPw">PASSWORD</label>
+            <div class="pw-wrap">
+              <input class="dark-input" id="vaultPw" type="password" placeholder="Password" autocomplete="current-password" />
+              <button type="button" class="pw-eye" id="vaultPwEye" aria-label="Show or hide password">👁</button>
+            </div>
+          </div>
+          <div class="vault-meta">
+            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" /> <span>Remember me</span>
+            </label>
+            <a href="https://www.nebaa.org/Sys/ResetPasswordRequest" target="_blank" rel="noopener" style="color:#7DD3FC;">Forgot password</a>
+          </div>
+          <button type="submit" class="pill-btn pill-primary" style="width:100%;">
+            <span class="pill-fill" aria-hidden="true"></span>
+            <span class="pill-txt">Log in</span>
+            <span class="pill-arr" aria-hidden="true">→</span>
+          </button>
+        </form>
+        <p class="vault-note" id="vaultNote">Preview vault — live authentication connects directly to Wild Apricot SSO &amp; member accounts.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Director Dossier Drawer -->
+  <div class="dossier-backdrop" id="dossierBackdrop" role="dialog" aria-modal="true" aria-labelledby="dosName">
+    <div class="dossier-drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line-light);margin-bottom:20px;">
+        <span class="mono" style="font-size:11px;color:var(--ink-muted);">BOARD OF DIRECTORS // DOSSIER</span>
+        <button type="button" class="pill-btn pill-ghost-light pill-sm" id="closeDossierBtn">
+          <span class="pill-fill" aria-hidden="true"></span>
+          <span class="pill-txt">Close ×</span>
+        </button>
+      </div>
+      <div style="display:flex;gap:18px;align-items:center;margin-bottom:20px;">
+        <div id="dosMedia" class="dir-photo" style="width:100px;height:124px;"></div>
+        <div>
+          <span class="tag-pill" id="dosRole" style="margin-bottom:6px;">Role</span>
+          <h2 id="dosName" style="margin:0;font-family:var(--font-display);font-size:26px;color:var(--navy);">Name</h2>
+        </div>
+      </div>
+      <div id="dosBio" style="font-size:15.5px;line-height:1.68;color:var(--ink);"></div>
+    </div>
+  </div>
+
+  <main id="ultraStage"></main>
+
+  <footer class="ultra-footer">
+    <div class="container">
+      <div class="grid-2" style="align-items:center;">
+        <div>
+          <p style="margin:0 0 8px;font-size:14.5px;color:#E2E8F0;">
+            <span class="copy-exec">Nebraska Business Aviation Association, a 501(c)(6) nonprofit organization. P.O. Box 8524, Omaha, NE 68108</span>
+            <span class="copy-orig">Nebraska Business Aviation Association a 501(c)6 non-profit organization. P.O. Box 8524 Omaha, NE  68108</span>
+          </p>
+          <p class="mono" style="margin:0;font-size:12px;color:var(--muted-on-dark);">
+            <span class="copy-exec">Copyright 2020–2026 NeBAA. All Rights Reserved.</span>
+            <span class="copy-orig">Copyright 2020 NeBAA.  All Rights Reserved.</span>
+            · Powered by <a href="http://www.wildapricot.com" target="_blank" rel="noopener" style="color:#E2E8F0;">Wild Apricot</a>
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center;">
+          <a class="pill-btn pill-ghost-dark pill-sm" href="https://www.facebook.com/nebraskabusinessaviation/" target="_blank" rel="noopener"><span class="pill-fill"></span><span class="pill-txt">Facebook</span></a>
+          <a class="pill-btn pill-ghost-dark pill-sm" href="https://x.com/wildapricot" target="_blank" rel="noopener" title="Links to Wild Apricot on live site — flagged in copy-edits.md"><span class="pill-fill"></span><span class="pill-txt">𝕏</span></a>
+          <a class="pill-btn pill-ghost-dark pill-sm" href="https://www.linkedin.com/in/nebraska-business-aviation-association-b49229153/" target="_blank" rel="noopener"><span class="pill-fill"></span><span class="pill-txt">LinkedIn</span></a>
+          <form action="https://www.nebaa.org/Sys/Search" method="get" target="_blank" style="display:flex;gap:6px;">
+            <label class="sr-only" for="ultraSearch">Search NeBAA website</label>
+            <input id="ultraSearch" name="searchString" type="search" placeholder="Search NeBAA..." class="dark-input" style="padding:7px 12px;width:165px;border-radius:999px;font-size:13px;" />
+          </form>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="ultra.js"></script>
+</body>
+</html>
