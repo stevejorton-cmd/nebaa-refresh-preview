@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="crimson">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nebraska Business Aviation Association — Modernized Prototype</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B192C'/%3E%3Ccircle cx='24' cy='8' r='4' fill='%23B41E3A'/%3E%3Ctext x='6' y='22' fill='%23FFFFFF' font-family='sans-serif' font-size='14' font-weight='700'%3EN%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Preview Toolbar -->
+  <div class="preview-bar" id="previewBar">
+    <div class="container preview-bar-inner">
+      <div class="preview-badge">
+        <span class="beacon-dot" aria-hidden="true"></span>
+        <span>NEBAA PROTOTYPE · DIRECTION 2</span>
+      </div>
+      <div class="preview-controls">
+        <div class="segmented" role="group" aria-label="Color palette">
+          <button type="button" data-palette-btn="crimson" class="is-active">Crimson</button>
+          <button type="button" data-palette-btn="blue">Avionics Blue</button>
+          <button type="button" data-palette-btn="brass">Navy &amp; Brass</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Prototype pages">
+          <a href="index.html" class="is-active">Homepage</a>
+          <a href="events.html">Events</a>
+        </div>
+        <div class="segmented" role="group" aria-label="Copy comparison mode">
+          <button type="button" id="btnExecCopy" class="is-active">Executive Copy</button>
+          <button type="button" id="btnOrigCopy">Original Copy</button>
+        </div>
+        <a class="preview-live-link" href="https://www.nebaa.org/" target="_blank" rel="noopener">Live Site ↗</a>
+        <button type="button" class="preview-close" id="closePreviewBar" aria-label="Hide preview bar">×</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. Crisp White Prominent Brand Bar -->
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="container brand-bar-inner">
+        <a class="brand-lockup" href="index.html">
+          <img
+            class="brand-logo"
+            src="https://www.nebaa.org/resources/Pictures/NeBAA%20logo.jpg"
+            alt="Nebraska Business Aviation Association logo"
+            width="205"
+            height="140"
+          />
+          <div class="brand-titles">
+            <span class="brand-eyebrow">NEBRASKA BUSINESS</span>
+            <span class="brand-name">Aviation Association</span>
+          </div>
+        </a>
+
+        <div class="header-actions">
+          <!-- Wild Apricot Login Widget (Google / Microsoft / Apple / Password) -->
+          <div class="login-wrap" id="loginWrap">
+            <button
+              type="button"
+              class="login-btn"
+              id="loginToggleBtn"
+              aria-expanded="false"
+              aria-controls="loginPopover"
+            >
+              <span class="beacon-dot" aria-hidden="true"></span>
+              <span>Log in</span>
+              <svg class="login-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div class="login-popover" id="loginPopover" hidden>
+              <div class="login-popover-head">
+                <span class="login-popover-title">MEMBER ACCESS</span>
+                <span class="login-popover-badge">WILD APRICOT</span>
+              </div>
+
+              <div class="sso-grid">
+                <button type="button" class="sso-btn" data-sso="Google">
+                  <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
+                    <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.4 7.3 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.3C.5 8.2 0 10.1 0 12s.5 3.8 1.3 5.4l4-3.1z"/>
+                    <path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.5C18 1.2 15.2 0 12 0 7.3 0 3.3 2.6 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/>
+                  </svg>
+                  <span>Google</span>
+                </button>
+                <button type="button" class="sso-btn" data-sso="Microsoft">
+                  <svg width="14" height="14" viewBox="0 0 21 21" aria-hidden="true">
+                    <rect x="1" y="1" width="9" height="9" fill="#F25022"/>
+                    <rect x="11" y="1" width="9" height="9" fill="#7FBA00"/>
+                    <rect x="1" y="11" width="9" height="9" fill="#00A4EF"/>
+                    <rect x="11" y="11" width="9" height="9" fill="#FFB900"/>
+                  </svg>
+                  <span>Microsoft</span>
+                </button>
+                <button type="button" class="sso-btn" data-sso="Apple">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M16.4 12.9c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.7-2.8-.7-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4 0-.1-2.5-.9-2.5-3.4zM14.3 6.5c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z"/>
+                  </svg>
+                  <span>Apple</span>
+                </button>
+              </div>
+
+              <div class="login-divider">OR EMAIL</div>
+
+              <form id="loginDemoForm">
+                <div class="field-group">
+                  <label class="field-label" for="loginEmail">Email</label>
+                  <input class="field-input" id="loginEmail" type="email" placeholder="Email" autocomplete="username" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="loginPassword">Password</label>
+                  <div class="password-wrap">
+                    <input class="field-input" id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" />
+                    <button type="button" class="toggle-password-btn" id="togglePasswordBtn" aria-label="Show password">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                        <line x1="1" y1="1" x2="23" y2="23"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="login-meta-row">
+                  <label class="remember-label">
+                    <input type="checkbox" id="rememberMe" />
+                    <span>Remember me</span>
+                  </label>
+                  <a href="https://www.nebaa.org/Sys/ResetPasswordRequest" target="_blank" rel="noopener">Forgot password</a>
+                </div>
+                <button type="submit" class="login-submit-btn">Log in</button>
+              </form>
+              <p class="login-demo-note" id="loginDemoNote">Static prototype preview — live authentication connects directly to Wild Apricot SSO &amp; member accounts.</p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+            aria-label="Open navigation menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Instrument Navy Navigation Bar (All 10 items in exact order) -->
+    <nav class="primary-nav" aria-label="Main navigation">
+      <div class="container">
+        <ul class="nav-list">
+          <li class="nav-item is-active"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item has-dropdown">
+            <a class="nav-link" href="https://www.nebaa.org/About" target="_blank" rel="noopener">
+              <span>About</span>
+              <span aria-hidden="true">▾</span>
+            </a>
+            <ul class="nav-dropdown">
+              <li><a href="https://www.nebaa.org/board" target="_blank" rel="noopener">Board of Directors</a></li>
+              <li><a href="https://www.nebaa.org/Comittees" target="_blank" rel="noopener">Committees</a></li>
+              <li><a href="https://www.nebaa.org/Contact" target="_blank" rel="noopener">Contact Us</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="https://www.nebaa.org/Partners" target="_blank" rel="noopener">2026 Partners</a></li>
+          <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.nebaa.org/golf" target="_blank" rel="noopener">Golf Tournament</a></li>
+          <li class="nav-item has-dropdown">
+            <a class="nav-link" href="https://www.nebaa.org/scholarships" target="_blank" rel="noopener">
+              <span>Scholarships</span>
+              <span aria-hidden="true">▾</span>
+            </a>
+            <ul class="nav-dropdown">
+              <li><a href="https://www.nebaa.org/Academic" target="_blank" rel="noopener">Academic</a></li>
+              <li><a href="https://www.nebaa.org/Flight-Training" target="_blank" rel="noopener">Flight Training</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="https://www.nebaa.org/join" target="_blank" rel="noopener">Join NeBAA</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.nebaa.org/Donations" target="_blank" rel="noopener">Partnerships/Donations</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.nebaa.org/News" target="_blank" rel="noopener">News</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.nebaa.org/Affiliate-Links" target="_blank" rel="noopener">Affiliate Links</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul class="mobile-nav-list">
+        <li class="is-active"><a href="index.html">Home</a></li>
+        <li>
+          <a href="https://www.nebaa.org/About" target="_blank" rel="noopener">About</a>
+          <ul class="mobile-subnav">
+            <li><a href="https://www.nebaa.org/board" target="_blank" rel="noopener">Board of Directors</a></li>
+            <li><a href="https://www.nebaa.org/Comittees" target="_blank" rel="noopener">Committees</a></li>
+            <li><a href="https://www.nebaa.org/Contact" target="_blank" rel="noopener">Contact Us</a></li>
+          </ul>
+        </li>
+        <li><a href="https://www.nebaa.org/Partners" target="_blank" rel="noopener">2026 Partners</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="https://www.nebaa.org/golf" target="_blank" rel="noopener">Golf Tournament</a></li>
+        <li>
+          <a href="https://www.nebaa.org/scholarships" target="_blank" rel="noopener">Scholarships</a>
+          <ul class="mobile-subnav">
+            <li><a href="https://www.nebaa.org/Academic" target="_blank" rel="noopener">Academic</a></li>
+            <li><a href="https://www.nebaa.org/Flight-Training" target="_blank" rel="noopener">Flight Training</a></li>
+          </ul>
+        </li>
+        <li><a href="https://www.nebaa.org/join" target="_blank" rel="noopener">Join NeBAA</a></li>
+        <li><a href="https://www.nebaa.org/Donations" target="_blank" rel="noopener">Partnerships/Donations</a></li>
+        <li><a href="https://www.nebaa.org/News" target="_blank" rel="noopener">News</a></li>
+        <li><a href="https://www.nebaa.org/Affiliate-Links" target="_blank" rel="noopener">Affiliate Links</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- 3. Upper 2-Column Content Grid (54% Left / 46% Right) -->
+    <section class="container section-grid">
+      <div class="upper-grid">
+        <!-- Left Column -->
+        <div class="col-stack">
+          <article class="card card-pad card-grow">
+            <div>
+              <div class="card-eyebrow-row">
+                <span>BRIEFING // 01</span>
+                <span class="eyebrow-accent">OMA · 41.2565° N 95.9345° W</span>
+              </div>
+              <h1 class="heading-xl" id="welcomeHeading">Welcome to NeBAA</h1>
+              <p class="prose" id="welcomeBody">
+                The Nebraska Business Aviation Association connects flight departments, pilots, maintenance teams, schedulers, and aviation partners across the state. Through quarterly luncheons, safety and regulatory briefings, and our annual charity golf tournament, NeBAA keeps members informed on emerging aircraft technology, FAA and airport issues, and industry best practices—while building lasting professional relationships across Nebraska's aviation community.
+              </p>
+            </div>
+          </article>
+
+          <aside class="renewal-card">
+            <div class="renewal-meta">
+              <span class="status-pill">
+                <span class="beacon-dot" aria-hidden="true"></span>
+                <span>ACTIVE MEMBERSHIP</span>
+              </span>
+              <span class="renewal-cycle">ANNUAL RENEWAL</span>
+            </div>
+            <h2 class="heading-md" id="renewalHeading">Keep Your Membership Current</h2>
+            <p class="renewal-text" id="renewalBody">
+              Please renew your membership today for uninterrupted access to NeBAA luncheons, member updates, and industry briefings.
+            </p>
+            <a class="btn-amber" id="renewalCta" href="https://www.nebaa.org/join" target="_blank" rel="noopener">
+              <span>Renew Your Membership</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </aside>
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-stack">
+          <div class="card jet-card">
+            <div class="jet-frame">
+              <img
+                src="https://www.nebaa.org/resources/Pictures/45950183_l.jpg"
+                alt="Corporate business jet parked on the ramp with boarding stairs down"
+              />
+              <span class="photo-tag">EPPLEY AIRFIELD · KOMA</span>
+            </div>
+          </div>
+
+          <section class="card events-board" aria-labelledby="upcomingEventsHeading">
+            <div class="events-board-head">
+              <h2 class="heading-md" id="upcomingEventsHeading">Upcoming Events</h2>
+              <span class="events-count">03 SCHEDULED</span>
+            </div>
+
+            <ul class="event-rows">
+              <li class="event-row">
+                <div class="event-row-top">
+                  <span class="event-datetime">Thu, Feb 11, 2027 · 11:30 AM</span>
+                  <span class="tz-pill">CST</span>
+                </div>
+                <a class="event-title-link" href="https://www.nebaa.org/event-6862403" target="_blank" rel="noopener">Winter Luncheon</a>
+                <p class="event-loc">Location: TBD</p>
+              </li>
+
+              <li class="event-row">
+                <div class="event-row-top">
+                  <span class="event-datetime">Mon, Sep 13, 2027 · 5:00 PM</span>
+                  <span class="tz-pill">CDT</span>
+                </div>
+                <a class="event-title-link" href="https://www.nebaa.org/event-6862468" target="_blank" rel="noopener">NeBAA Pre-Golf BBQ</a>
+                <p class="event-loc">Location: TBD</p>
+              </li>
+
+              <li class="event-row">
+                <div class="event-row-top">
+                  <span class="event-datetime">Tue, Sep 14, 2027 · 9:00 AM</span>
+                  <span class="tz-pill">CDT</span>
+                </div>
+                <a class="event-title-link" href="https://www.nebaa.org/event-6862399" target="_blank" rel="noopener">NeBAA Golf Tournament</a>
+                <p class="event-loc">Location: Tiburon Golf Course</p>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Full-Width Promo Band -->
+    <section class="promo-band" aria-label="Announcement banner">
+      <div class="container promo-band-inner">
+        <h2 class="promo-heading">BE IN THE KNOW</h2>
+        <div class="promo-coords">
+          <span class="beacon-dot" aria-hidden="true"></span>
+          <span>OMA · 41.2565° N 95.9345° W</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Lower 2-Column Section (55% Left / 45% Right) -->
+    <section class="container section-grid">
+      <div class="lower-grid">
+        <!-- Golf Tournament Slideshow -->
+        <div class="card gallery-card">
+          <div class="gallery-head">
+            <span class="gallery-title">NeBAA Annual Golf Tournament</span>
+            <span class="gallery-counter mono" id="galleryCounter">01 / 09</span>
+          </div>
+          <div class="gallery-stage">
+            <img
+              id="galleryImg"
+              src="https://www.nebaa.org/resources/Pictures/2022%20Golf%20Photos/CB41E53F-322D-455A-8E54-7D0487DDDCB2.jpeg"
+              alt="NeBAA Annual Golf Tournament participants on the course"
+            />
+            <button type="button" class="gallery-arrow prev" id="galleryPrev" aria-label="Previous photo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="gallery-arrow next" id="galleryNext" aria-label="Next photo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+          <div class="gallery-dots" id="galleryDots" role="tablist" aria-label="Choose slideshow photo"></div>
+        </div>
+
+        <!-- Become a NeBAA Member -->
+        <article class="card card-pad card-grow">
+          <div>
+            <div class="card-eyebrow-row">
+              <span>MEMBERSHIP // 02</span>
+              <span class="eyebrow-accent">5 BENEFITS</span>
+            </div>
+            <h2 class="heading-md" id="memberHeading">Become a NeBAA Member</h2>
+            <ul class="benefits-list" id="benefitsList">
+              <li class="benefit-item">
+                <span class="check-box" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span>Build lasting connections with Nebraska aviation professionals</span>
+              </li>
+              <li class="benefit-item">
+                <span class="check-box" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span>Stay ahead on safety, regulations, airport updates, and new products</span>
+              </li>
+              <li class="benefit-item">
+                <span class="check-box" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span>Advance your career through quarterly briefings and peer exchange</span>
+              </li>
+              <li class="benefit-item">
+                <span class="check-box" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span>Support local aviation scholarships and charitable outreach</span>
+              </li>
+              <li class="benefit-item">
+                <span class="check-box" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span>Strengthen the Omaha-area and statewide business aviation community</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <a class="btn-amber" id="joinCta" href="https://www.nebaa.org/join-us" target="_blank" rel="noopener">
+              <span>Join NeBAA</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer (69% Left / 31% Right) -->
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-org">
+            Nebraska Business Aviation Association, a 501(c)(6) nonprofit organization. P.O. Box 8524, Omaha, NE 68108
+          </p>
+          <p class="footer-copy">Copyright 2020–2026 NeBAA. All Rights Reserved.</p>
+        </div>
+
+        <div>
+          <div class="social-row">
+            <a class="social-btn" href="https://www.facebook.com/nebraskabusinessaviation/" target="_blank" rel="noopener" aria-label="NeBAA on Facebook">f</a>
+            <a class="social-btn" href="https://x.com/wildapricot" target="_blank" rel="noopener" title="Currently links to Wild Apricot on live site — flagged in copy-edits.md" aria-label="NeBAA on X">𝕏</a>
+            <a class="social-btn" href="https://www.linkedin.com/in/nebraska-business-aviation-association-b49229153/" target="_blank" rel="noopener" aria-label="NeBAA on LinkedIn">in</a>
+          </div>
+          <form class="search-form" action="https://www.nebaa.org/Sys/Search" method="get" target="_blank">
+            <label class="sr-only" for="siteSearchInput">Search NeBAA website</label>
+            <input class="search-input" id="siteSearchInput" name="searchString" type="search" placeholder="Search NeBAA..." />
+            <button class="search-btn" type="submit" aria-label="Search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="wa-strip">
+      <div class="container wa-strip-inner">
+        <span>Powered by <a href="http://www.wildapricot.com" target="_blank" rel="noopener">Wild Apricot</a> Membership Software</span>
+        <span>SWISS FLIGHT-DECK · PROTOTYPE</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Preview bar dismiss
+    const previewBar = document.getElementById('previewBar');
+    const closePreviewBar = document.getElementById('closePreviewBar');
+    if (closePreviewBar && previewBar) {
+      closePreviewBar.addEventListener('click', () => { previewBar.hidden = true; });
+    }
+
+    // Copy comparison toggle (Executive Rewrite vs Original Live Copy)
+    const COPY_MODES = {
+      exec: {
+        welcomeHeading: 'Welcome to NeBAA',
+        welcomeBody: "The Nebraska Business Aviation Association connects flight departments, pilots, maintenance teams, schedulers, and aviation partners across the state. Through quarterly luncheons, safety and regulatory briefings, and our annual charity golf tournament, NeBAA keeps members informed on emerging aircraft technology, FAA and airport issues, and industry best practices—while building lasting professional relationships across Nebraska's aviation community.",
+        renewalHeading: 'Keep Your Membership Current',
+        renewalBody: 'Please renew your membership today for uninterrupted access to NeBAA luncheons, member updates, and industry briefings.',
+        renewalCta: 'Renew Your Membership',
+        memberHeading: 'Become a NeBAA Member',
+        benefits: [
+          'Build lasting connections with Nebraska aviation professionals',
+          'Stay ahead on safety, regulations, airport updates, and new products',
+          'Advance your career through quarterly briefings and peer exchange',
+          'Support local aviation scholarships and charitable outreach',
+          'Strengthen the Omaha-area and statewide business aviation community'
+        ],
+        joinCta: 'Join NeBAA'
+      },
+      orig: {
+        welcomeHeading: 'Welcome!',
+        welcomeBody: 'NeBAA offers a variety of services to its members. The organization hosts regularly scheduled meetings that promote the professional development of its members by keeping them informed about safety, regulations, new products and airport issues. These meetings and lunches, as well as the annual golf tournament, provide networking opportunities and a means of becoming better acquainted with your fellow aviation related professionals.',
+        renewalHeading: 'Renew your membership today:',
+        renewalBody: 'Please RENEW YOUR 2026 MEMBERSHIP TODAY!',
+        renewalCta: 'RENEW YOUR 2026 MEMBERSHIP TODAY!',
+        memberHeading: 'BECOME A NeBAA MEMBER!',
+        benefits: [
+          'Grow and form new relationships',
+          'Stay informed on safety, new products & regulations',
+          'Gain knowledge for career development',
+          'Give to important charitable causes',
+          'Support the Omaha-area aviation community'
+        ],
+        joinCta: 'JOIN US NOW'
+      }
+    };
+
+    const btnExecCopy = document.getElementById('btnExecCopy');
+    const btnOrigCopy = document.getElementById('btnOrigCopy');
+
+    function setCopyMode(mode) {
+      const data = COPY_MODES[mode];
+      if (!data) return;
+      document.getElementById('welcomeHeading').textContent = data.welcomeHeading;
+      document.getElementById('welcomeBody').textContent = data.welcomeBody;
+      document.getElementById('renewalHeading').textContent = data.renewalHeading;
+      document.getElementById('renewalBody').textContent = data.renewalBody;
+      document.getElementById('renewalCta').querySelector('span').textContent = data.renewalCta;
+      document.getElementById('memberHeading').textContent = data.memberHeading;
+      document.getElementById('joinCta').querySelector('span').textContent = data.joinCta;
+      const items = document.querySelectorAll('#benefitsList .benefit-item > span:last-child');
+      items.forEach((el, idx) => {
+        if (data.benefits[idx]) el.textContent = data.benefits[idx];
+      });
+      btnExecCopy.classList.toggle('is-active', mode === 'exec');
+      btnOrigCopy.classList.toggle('is-active', mode === 'orig');
+    }
+
+    if (btnExecCopy && btnOrigCopy) {
+      btnExecCopy.addEventListener('click', () => setCopyMode('exec'));
+      btnOrigCopy.addEventListener('click', () => setCopyMode('orig'));
+    }
+
+    // Login popover toggle & password visibility
+    const loginToggleBtn = document.getElementById('loginToggleBtn');
+    const loginPopover = document.getElementById('loginPopover');
+    const loginWrap = document.getElementById('loginWrap');
+    const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+    const loginPassword = document.getElementById('loginPassword');
+    const loginDemoForm = document.getElementById('loginDemoForm');
+    const loginDemoNote = document.getElementById('loginDemoNote');
+
+    if (loginToggleBtn && loginPopover) {
+      loginToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = loginPopover.hidden;
+        loginPopover.hidden = !willOpen;
+        loginToggleBtn.setAttribute('aria-expanded', String(willOpen));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!loginWrap.contains(e.target)) {
+          loginPopover.hidden = true;
+          loginToggleBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    if (togglePasswordBtn && loginPassword) {
+      togglePasswordBtn.addEventListener('click', () => {
+        const isPw = loginPassword.type === 'password';
+        loginPassword.type = isPw ? 'text' : 'password';
+        togglePasswordBtn.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+      });
+    }
+
+    if (loginDemoForm && loginDemoNote) {
+      loginDemoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        loginDemoNote.textContent = 'Demo form verified — on the live site this submits to Wild Apricot /Sys/Login.';
+      });
+    }
+
+    document.querySelectorAll('.sso-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (loginDemoNote) {
+          loginDemoNote.textContent = `Demo SSO verified — ${btn.dataset.sso} button preserves Wild Apricot ExternalLogin.`;
+        }
+      });
+    });
+
+    // Mobile hamburger drawer
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    if (mobileMenuBtn && mobileDrawer) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const open = mobileDrawer.classList.toggle('is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    // Real NeBAA Annual Golf Tournament Slideshow (9 live photos)
+    const SLIDES = [
+      'https://www.nebaa.org/resources/Pictures/2022%20Golf%20Photos/CB41E53F-322D-455A-8E54-7D0487DDDCB2.jpeg',
+      'https://www.nebaa.org/resources/Pictures/2022%20Golf%20Photos/909A31EA-7C2A-4332-B3ED-8E64ED4AF376.jpeg',
+      'https://www.nebaa.org/resources/Pictures/2022%20Golf%20Photos/930315C6-176D-4D91-BFA8-AD5EFBB520FE.jpeg',
+      'https://www.nebaa.org/resources/Pictures/2022%20Golf%20Photos/AAF7386B-A392-433A-8303-57201306736D.jpeg',
+      'https://www.nebaa.org/resources/Pictures/2022%20Golf%20Photos/B293AAA8-77CF-48F5-A827-F771004529FE.jpeg',
+      'https://www.nebaa.org/resources/Pictures/2022%20Golf%20Photos/B2BC69AD-C106-47FC-9E1A-4C5C96CC9061.jpeg',
+      'https://www.nebaa.org/resources/Pictures/2022%20Golf%20Photos/C878F7EF-7C8C-46E8-B20A-1AF43A546A8E.jpeg',
+      'https://www.nebaa.org/resources/Pictures/2022%20Golf%20Photos/E5B08D9C-A650-4871-BC61-F5764AE211B6.jpeg',
+      'https://www.nebaa.org/resources/Pictures/2022%20Golf%20Photos/F9FA729F-5911-48E4-8334-EE2C41591742.jpeg'
+    ];
+
+    let slideIdx = 0;
+    const galleryImg = document.getElementById('galleryImg');
+    const galleryCounter = document.getElementById('galleryCounter');
+    const galleryDots = document.getElementById('galleryDots');
+    const galleryPrev = document.getElementById('galleryPrev');
+    const galleryNext = document.getElementById('galleryNext');
+
+    function renderSlideshow() {
+      galleryImg.src = SLIDES[slideIdx];
+      galleryCounter.textContent = `${String(slideIdx + 1).padStart(2, '0')} / ${String(SLIDES.length).padStart(2, '0')}`;
+      galleryDots.innerHTML = '';
+      SLIDES.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'gallery-dot' + (idx === slideIdx ? ' is-active' : '');
+        dot.setAttribute('aria-label', `Slide ${idx + 1} of ${SLIDES.length}`);
+        dot.addEventListener('click', () => {
+          slideIdx = idx;
+          renderSlideshow();
+        });
+        galleryDots.appendChild(dot);
+      });
+    }
+
+    galleryPrev.addEventListener('click', () => {
+      slideIdx = (slideIdx - 1 + SLIDES.length) % SLIDES.length;
+      renderSlideshow();
+    });
+    galleryNext.addEventListener('click', () => {
+      slideIdx = (slideIdx + 1) % SLIDES.length;
+      renderSlideshow();
+    });
+
+    renderSlideshow();
+
+    // Live 3-Palette Switcher (persists across index.html and events.html)
+    const paletteButtons = document.querySelectorAll('[data-palette-btn]');
+    function applyPalette(name) {
+      const valid = ['crimson', 'blue', 'brass'].includes(name) ? name : 'crimson';
+      document.documentElement.setAttribute('data-palette', valid);
+      paletteButtons.forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.paletteBtn === valid);
+      });
+      try {
+        localStorage.setItem('nebaa_palette', valid);
+      } catch (_) {}
+    }
+
+    let initialPalette = 'crimson';
+    try {
+      initialPalette = localStorage.getItem('nebaa_palette') || 'crimson';
+    } catch (_) {}
+    applyPalette(initialPalette);
+
+    paletteButtons.forEach((btn) => {
+      btn.addEventListener('click', () => applyPalette(btn.dataset.paletteBtn));
+    });
+  </script>
+</body>
+</html>

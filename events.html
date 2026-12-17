@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="crimson">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nebraska Business Aviation Association — Upcoming Events Prototype</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B192C'/%3E%3Ccircle cx='24' cy='8' r='4' fill='%23B41E3A'/%3E%3Ctext x='6' y='22' fill='%23FFFFFF' font-family='sans-serif' font-size='14' font-weight='700'%3EN%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Preview Toolbar -->
+  <div class="preview-bar" id="previewBar">
+    <div class="container preview-bar-inner">
+      <div class="preview-badge">
+        <span class="beacon-dot" aria-hidden="true"></span>
+        <span>NEBAA PROTOTYPE · EVENTS VIEW</span>
+      </div>
+      <div class="preview-controls">
+        <div class="segmented" role="group" aria-label="Color palette">
+          <button type="button" data-palette-btn="crimson" class="is-active">Crimson</button>
+          <button type="button" data-palette-btn="blue">Avionics Blue</button>
+          <button type="button" data-palette-btn="brass">Navy &amp; Brass</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Prototype pages">
+          <a href="index.html">Homepage</a>
+          <a href="events.html" class="is-active">Events</a>
+        </div>
+        <a class="preview-live-link" href="https://www.nebaa.org/Events" target="_blank" rel="noopener">Live Events Page ↗</a>
+        <button type="button" class="preview-close" id="closePreviewBar" aria-label="Hide preview bar">×</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. Crisp White Prominent Brand Bar -->
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="container brand-bar-inner">
+        <a class="brand-lockup" href="index.html">
+          <img
+            class="brand-logo"
+            src="https://www.nebaa.org/resources/Pictures/NeBAA%20logo.jpg"
+            alt="Nebraska Business Aviation Association logo"
+            width="205"
+            height="140"
+          />
+          <div class="brand-titles">
+            <span class="brand-eyebrow">NEBRASKA BUSINESS</span>
+            <span class="brand-name">Aviation Association</span>
+          </div>
+        </a>
+
+        <div class="header-actions">
+          <div class="login-wrap" id="loginWrap">
+            <button
+              type="button"
+              class="login-btn"
+              id="loginToggleBtn"
+              aria-expanded="false"
+              aria-controls="loginPopover"
+            >
+              <span class="beacon-dot" aria-hidden="true"></span>
+              <span>Log in</span>
+              <svg class="login-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div class="login-popover" id="loginPopover" hidden>
+              <div class="login-popover-head">
+                <span class="login-popover-title">MEMBER ACCESS</span>
+                <span class="login-popover-badge">WILD APRICOT</span>
+              </div>
+              <div class="sso-grid">
+                <button type="button" class="sso-btn" data-sso="Google">Google</button>
+                <button type="button" class="sso-btn" data-sso="Microsoft">Microsoft</button>
+                <button type="button" class="sso-btn" data-sso="Apple">Apple</button>
+              </div>
+              <div class="login-divider">OR EMAIL</div>
+              <form id="loginDemoForm">
+                <div class="field-group">
+                  <label class="field-label" for="loginEmail">Email</label>
+                  <input class="field-input" id="loginEmail" type="email" placeholder="Email" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="loginPassword">Password</label>
+                  <input class="field-input" id="loginPassword" type="password" placeholder="Password" />
+                </div>
+                <div class="login-meta-row">
+                  <label class="remember-label"><input type="checkbox" /> <span>Remember me</span></label>
+                  <a href="https://www.nebaa.org/Sys/ResetPasswordRequest" target="_blank" rel="noopener">Forgot password</a>
+                </div>
+                <button type="submit" class="login-submit-btn">Log in</button>
+              </form>
+              <p class="login-demo-note" id="loginDemoNote">Static prototype preview — live authentication connects directly to Wild Apricot SSO &amp; member accounts.</p>
+            </div>
+          </div>
+
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Instrument Navy Navigation Bar (Events active) -->
+    <nav class="primary-nav" aria-label="Main navigation">
+      <div class="container">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item has-dropdown">
+            <a class="nav-link" href="https://www.nebaa.org/About" target="_blank" rel="noopener"><span>About</span> <span aria-hidden="true">▾</span></a>
+            <ul class="nav-dropdown">
+              <li><a href="https://www.nebaa.org/board" target="_blank" rel="noopener">Board of Directors</a></li>
+              <li><a href="https://www.nebaa.org/Comittees" target="_blank" rel="noopener">Committees</a></li>
+              <li><a href="https://www.nebaa.org/Contact" target="_blank" rel="noopener">Contact Us</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="https://www.nebaa.org/Partners" target="_blank" rel="noopener">2026 Partners</a></li>
+          <li class="nav-item is-active"><a class="nav-link" href="events.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.nebaa.org/golf" target="_blank" rel="noopener">Golf Tournament</a></li>
+          <li class="nav-item has-dropdown">
+            <a class="nav-link" href="https://www.nebaa.org/scholarships" target="_blank" rel="noopener"><span>Scholarships</span> <span aria-hidden="true">▾</span></a>
+            <ul class="nav-dropdown">
+              <li><a href="https://www.nebaa.org/Academic" target="_blank" rel="noopener">Academic</a></li>
+              <li><a href="https://www.nebaa.org/Flight-Training" target="_blank" rel="noopener">Flight Training</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="https://www.nebaa.org/join" target="_blank" rel="noopener">Join NeBAA</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.nebaa.org/Donations" target="_blank" rel="noopener">Partnerships/Donations</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.nebaa.org/News" target="_blank" rel="noopener">News</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.nebaa.org/Affiliate-Links" target="_blank" rel="noopener">Affiliate Links</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul class="mobile-nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="https://www.nebaa.org/About" target="_blank" rel="noopener">About</a></li>
+        <li><a href="https://www.nebaa.org/Partners" target="_blank" rel="noopener">2026 Partners</a></li>
+        <li class="is-active"><a href="events.html">Events</a></li>
+        <li><a href="https://www.nebaa.org/golf" target="_blank" rel="noopener">Golf Tournament</a></li>
+        <li><a href="https://www.nebaa.org/scholarships" target="_blank" rel="noopener">Scholarships</a></li>
+        <li><a href="https://www.nebaa.org/join" target="_blank" rel="noopener">Join NeBAA</a></li>
+        <li><a href="https://www.nebaa.org/Donations" target="_blank" rel="noopener">Partnerships/Donations</a></li>
+        <li><a href="https://www.nebaa.org/News" target="_blank" rel="noopener">News</a></li>
+        <li><a href="https://www.nebaa.org/Affiliate-Links" target="_blank" rel="noopener">Affiliate Links</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="container page-subheader">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Events</span>
+      </nav>
+
+      <div class="page-title-row">
+        <div>
+          <h1 class="heading-xl">Upcoming Events</h1>
+          <p class="page-subtitle">Quarterly member luncheons, regulatory briefings, and NeBAA's annual charity golf tournament.</p>
+        </div>
+        <button type="button" class="btn-outline" id="viewSwitchBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span id="viewSwitchLabel">Switch to Calendar View</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- List View (Default) -->
+    <section class="container">
+      <div class="events-cards-stack" id="eventsListView">
+        <article class="event-detail-card">
+          <div class="date-tile is-primary">
+            <span class="date-month">FEB</span>
+            <span class="date-day">11</span>
+            <span class="date-year">2027</span>
+          </div>
+          <div>
+            <div class="event-detail-title-row">
+              <a class="event-detail-title" href="https://www.nebaa.org/event-6862403" target="_blank" rel="noopener">Winter Luncheon</a>
+              <span class="tz-pill">CST</span>
+            </div>
+            <div class="event-detail-meta">
+              <span>When: Thursday, February 11, 2027 · 11:30 AM – 1:30 PM (CST)</span>
+              <span>Location: TBD</span>
+            </div>
+            <p class="event-detail-note">More details to come</p>
+          </div>
+          <div class="event-detail-cta">
+            <a class="btn-amber" href="https://www.nebaa.org/event-6862403" target="_blank" rel="noopener">Show Details →</a>
+          </div>
+        </article>
+
+        <article class="event-detail-card">
+          <div class="date-tile is-sky">
+            <span class="date-month">SEP</span>
+            <span class="date-day">13</span>
+            <span class="date-year">2027</span>
+          </div>
+          <div>
+            <div class="event-detail-title-row">
+              <a class="event-detail-title" href="https://www.nebaa.org/event-6862468" target="_blank" rel="noopener">NeBAA Pre-Golf BBQ</a>
+              <span class="tz-pill">CDT</span>
+            </div>
+            <div class="event-detail-meta">
+              <span>When: Monday, September 13, 2027 · 5:00 PM (CDT)</span>
+              <span>Location: TBD</span>
+            </div>
+            <p class="event-detail-note">More details to come in 2027</p>
+          </div>
+          <div class="event-detail-cta">
+            <a class="btn-outline" href="https://www.nebaa.org/event-6862468" target="_blank" rel="noopener">Show Details →</a>
+          </div>
+        </article>
+
+        <article class="event-detail-card">
+          <div class="date-tile is-sky">
+            <span class="date-month">SEP</span>
+            <span class="date-day">14</span>
+            <span class="date-year">2027</span>
+          </div>
+          <div>
+            <div class="event-detail-title-row">
+              <a class="event-detail-title" href="https://www.nebaa.org/event-6862399" target="_blank" rel="noopener">NeBAA Golf Tournament</a>
+              <span class="tz-pill">CDT</span>
+            </div>
+            <div class="event-detail-meta">
+              <span>When: Tuesday, September 14, 2027 · 9:00 AM – 6:00 PM (CDT)</span>
+              <span>Location: Tiburon Golf Course</span>
+            </div>
+            <p class="event-detail-note">More details to come in 2027.</p>
+          </div>
+          <div class="event-detail-cta">
+            <a class="btn-outline" href="https://www.nebaa.org/event-6862399" target="_blank" rel="noopener">Show Details →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Calendar View (Toggled) -->
+      <div class="calendar-grid-panel" id="eventsCalendarView" hidden>
+        <div class="calendar-months-grid">
+          <div class="card cal-month-card">
+            <div class="cal-month-head">
+              <span class="cal-month-name">February 2027</span>
+              <span class="count-pill">1 EVENT</span>
+            </div>
+            <div class="cal-grid">
+              <span class="cal-dow">SU</span><span class="cal-dow">MO</span><span class="cal-dow">TU</span><span class="cal-dow">WE</span><span class="cal-dow">TH</span><span class="cal-dow">FR</span><span class="cal-dow">SA</span>
+              <span class="cal-day is-empty">0</span><span class="cal-day">1</span><span class="cal-day">2</span><span class="cal-day">3</span><span class="cal-day">4</span><span class="cal-day">5</span><span class="cal-day">6</span>
+              <span class="cal-day">7</span><span class="cal-day">8</span><span class="cal-day">9</span><span class="cal-day">10</span><a class="cal-day has-event" href="https://www.nebaa.org/event-6862403" target="_blank" rel="noopener" title="Winter Luncheon — 11:30 AM CST">11</a><span class="cal-day">12</span><span class="cal-day">13</span>
+              <span class="cal-day">14</span><span class="cal-day">15</span><span class="cal-day">16</span><span class="cal-day">17</span><span class="cal-day">18</span><span class="cal-day">19</span><span class="cal-day">20</span>
+              <span class="cal-day">21</span><span class="cal-day">22</span><span class="cal-day">23</span><span class="cal-day">24</span><span class="cal-day">25</span><span class="cal-day">26</span><span class="cal-day">27</span>
+              <span class="cal-day">28</span>
+            </div>
+            <p class="event-loc" style="margin-top: 14px;"><strong>Feb 11:</strong> Winter Luncheon · 11:30 AM – 1:30 PM (CST)</p>
+          </div>
+
+          <div class="card cal-month-card">
+            <div class="cal-month-head">
+              <span class="cal-month-name">September 2027</span>
+              <span class="count-pill">2 EVENTS</span>
+            </div>
+            <div class="cal-grid">
+              <span class="cal-dow">SU</span><span class="cal-dow">MO</span><span class="cal-dow">TU</span><span class="cal-dow">WE</span><span class="cal-dow">TH</span><span class="cal-dow">FR</span><span class="cal-dow">SA</span>
+              <span class="cal-day is-empty">0</span><span class="cal-day is-empty">0</span><span class="cal-day is-empty">0</span><span class="cal-day">1</span><span class="cal-day">2</span><span class="cal-day">3</span><span class="cal-day">4</span>
+              <span class="cal-day">5</span><span class="cal-day">6</span><span class="cal-day">7</span><span class="cal-day">8</span><span class="cal-day">9</span><span class="cal-day">10</span><span class="cal-day">11</span>
+              <span class="cal-day">12</span><a class="cal-day has-event is-sky" href="https://www.nebaa.org/event-6862468" target="_blank" rel="noopener" title="NeBAA Pre-Golf BBQ — 5:00 PM CDT">13</a><a class="cal-day has-event is-sky" href="https://www.nebaa.org/event-6862399" target="_blank" rel="noopener" title="NeBAA Golf Tournament — 9:00 AM CDT">14</a><span class="cal-day">15</span><span class="cal-day">16</span><span class="cal-day">17</span><span class="cal-day">18</span>
+              <span class="cal-day">19</span><span class="cal-day">20</span><span class="cal-day">21</span><span class="cal-day">22</span><span class="cal-day">23</span><span class="cal-day">24</span><span class="cal-day">25</span>
+              <span class="cal-day">26</span><span class="cal-day">27</span><span class="cal-day">28</span><span class="cal-day">29</span><span class="cal-day">30</span>
+            </div>
+            <p class="event-loc" style="margin-top: 14px;"><strong>Sep 13:</strong> Pre-Golf BBQ (5:00 PM) · <strong>Sep 14:</strong> Golf Tournament (9:00 AM, Tiburon)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Past Events Archive Table -->
+      <section class="card past-card" aria-labelledby="pastEventsHeading">
+        <div class="past-card-head">
+          <h2 id="pastEventsHeading">Past Events</h2>
+          <span class="count-pill">34 ARCHIVED EVENTS</span>
+        </div>
+        <table class="past-table">
+          <tbody>
+            <tr>
+              <td class="past-date">Wed, Nov 11, 2026</td>
+              <td class="past-title"><a href="https://www.nebaa.org/event-6409341" target="_blank" rel="noopener">Fall Luncheon - Sponsored by Bombardier</a></td>
+            </tr>
+            <tr>
+              <td class="past-date">Tue, Sep 15, 2026</td>
+              <td class="past-title"><a href="https://www.nebaa.org/Events" target="_blank" rel="noopener">2026 NeBAA Annual Golf Tournament</a></td>
+            </tr>
+            <tr>
+              <td class="past-date">Mon, Sep 14, 2026</td>
+              <td class="past-title"><a href="https://www.nebaa.org/Events" target="_blank" rel="noopener">2026 NeBAA Pre-Golf BBQ</a></td>
+            </tr>
+            <tr>
+              <td class="past-date">Thu, May 7, 2026</td>
+              <td class="past-title"><a href="https://www.nebaa.org/Events" target="_blank" rel="noopener">Spring Luncheon &amp; Scholarship Awards</a></td>
+            </tr>
+            <tr>
+              <td class="past-date">Thu, Feb 12, 2026</td>
+              <td class="past-title"><a href="https://www.nebaa.org/Events" target="_blank" rel="noopener">2026 Winter Luncheon</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="past-card-foot">
+          <a href="https://www.nebaa.org/Events" target="_blank" rel="noopener">View all 34 past events on NeBAA.org →</a>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-org">
+            Nebraska Business Aviation Association, a 501(c)(6) nonprofit organization. P.O. Box 8524, Omaha, NE 68108
+          </p>
+          <p class="footer-copy">Copyright 2020–2026 NeBAA. All Rights Reserved.</p>
+        </div>
+
+        <div>
+          <div class="social-row">
+            <a class="social-btn" href="https://www.facebook.com/nebraskabusinessaviation/" target="_blank" rel="noopener" aria-label="NeBAA on Facebook">f</a>
+            <a class="social-btn" href="https://x.com/wildapricot" target="_blank" rel="noopener" title="Currently links to Wild Apricot on live site — flagged in copy-edits.md" aria-label="NeBAA on X">𝕏</a>
+            <a class="social-btn" href="https://www.linkedin.com/in/nebraska-business-aviation-association-b49229153/" target="_blank" rel="noopener" aria-label="NeBAA on LinkedIn">in</a>
+          </div>
+          <form class="search-form" action="https://www.nebaa.org/Sys/Search" method="get" target="_blank">
+            <label class="sr-only" for="siteSearchInputEvents">Search NeBAA website</label>
+            <input class="search-input" id="siteSearchInputEvents" name="searchString" type="search" placeholder="Search NeBAA..." />
+            <button class="search-btn" type="submit" aria-label="Search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="wa-strip">
+      <div class="container wa-strip-inner">
+        <span>Powered by <a href="http://www.wildapricot.com" target="_blank" rel="noopener">Wild Apricot</a> Membership Software</span>
+        <span>SWISS FLIGHT-DECK · PROTOTYPE</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const previewBar = document.getElementById('previewBar');
+    const closePreviewBar = document.getElementById('closePreviewBar');
+    if (closePreviewBar && previewBar) {
+      closePreviewBar.addEventListener('click', () => { previewBar.hidden = true; });
+    }
+
+    const loginToggleBtn = document.getElementById('loginToggleBtn');
+    const loginPopover = document.getElementById('loginPopover');
+    const loginWrap = document.getElementById('loginWrap');
+    if (loginToggleBtn && loginPopover) {
+      loginToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = loginPopover.hidden;
+        loginPopover.hidden = !willOpen;
+        loginToggleBtn.setAttribute('aria-expanded', String(willOpen));
+      });
+      document.addEventListener('click', (e) => {
+        if (!loginWrap.contains(e.target)) {
+          loginPopover.hidden = true;
+          loginToggleBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    if (mobileMenuBtn && mobileDrawer) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const open = mobileDrawer.classList.toggle('is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    // Calendar / List View Toggle
+    const viewSwitchBtn = document.getElementById('viewSwitchBtn');
+    const viewSwitchLabel = document.getElementById('viewSwitchLabel');
+    const eventsListView = document.getElementById('eventsListView');
+    const eventsCalendarView = document.getElementById('eventsCalendarView');
+    let isCalendar = false;
+
+    viewSwitchBtn.addEventListener('click', () => {
+      isCalendar = !isCalendar;
+      eventsListView.hidden = isCalendar;
+      eventsCalendarView.hidden = !isCalendar;
+      viewSwitchLabel.textContent = isCalendar ? 'Switch to List View' : 'Switch to Calendar View';
+    });
+
+    // Live 3-Palette Switcher (persists across index.html and events.html)
+    const paletteButtons = document.querySelectorAll('[data-palette-btn]');
+    function applyPalette(name) {
+      const valid = ['crimson', 'blue', 'brass'].includes(name) ? name : 'crimson';
+      document.documentElement.setAttribute('data-palette', valid);
+      paletteButtons.forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.paletteBtn === valid);
+      });
+      try {
+        localStorage.setItem('nebaa_palette', valid);
+      } catch (_) {}
+    }
+
+    let initialPalette = 'crimson';
+    try {
+      initialPalette = localStorage.getItem('nebaa_palette') || 'crimson';
+    } catch (_) {}
+    applyPalette(initialPalette);
+
+    paletteButtons.forEach((btn) => {
+      btn.addEventListener('click', () => applyPalette(btn.dataset.paletteBtn));
+    });
+  </script>
+</body>
+</html>
