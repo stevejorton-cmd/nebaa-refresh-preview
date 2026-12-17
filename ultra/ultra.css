@@ -78,41 +78,7 @@ a:hover { color: var(--steel-hover); }
 html[data-copy-mode="orig"] .copy-exec { display: none !important; }
 html:not([data-copy-mode="orig"]) .copy-orig { display: none !important; }
 
-/* 1. Crisp 420ms 8deg Diagonal Wing-Sweep Page Transition Curtain */
-.diag-curtain {
-  position: fixed;
-  inset: 0;
-  z-index: 1100;
-  pointer-events: none;
-  overflow: hidden;
-}
-.diag-blade {
-  position: absolute;
-  top: -12%;
-  bottom: -12%;
-  left: -18%;
-  right: -18%;
-  transform: skewX(-8deg) translateX(-122%);
-  will-change: transform;
-}
-.diag-blade-edge { background: var(--accent); }
-.diag-blade-main { background: var(--obsidian); }
-.diag-curtain.is-active .diag-blade-edge { animation: diagSweepEdge 0.42s var(--ease-wing) forwards; }
-.diag-curtain.is-active .diag-blade-main { animation: diagSweepMain 0.42s var(--ease-wing) forwards; }
-@keyframes diagSweepEdge {
-  0% { transform: skewX(-8deg) translateX(-122%); }
-  46% { transform: skewX(-8deg) translateX(0%); }
-  54% { transform: skewX(-8deg) translateX(0%); }
-  100% { transform: skewX(-8deg) translateX(122%); }
-}
-@keyframes diagSweepMain {
-  0% { transform: skewX(-8deg) translateX(-128%); }
-  44% { transform: skewX(-8deg) translateX(0%); }
-  56% { transform: skewX(-8deg) translateX(0%); }
-  100% { transform: skewX(-8deg) translateX(128%); }
-}
-
-/* 2. Tactile Pill-Box Buttons (Liquid-Fill Sweep, Zero Jitter) */
+/* 1. Tactile Pill-Box Buttons (Liquid-Fill Sweep, Zero Jitter) */
 .pill-btn {
   position: relative;
   display: inline-flex;
@@ -268,7 +234,7 @@ html:not([data-copy-mode="orig"]) .copy-orig { display: none !important; }
 }
 .dock-std-link:hover { color: #FFFFFF; border-color: rgba(255,255,255,0.45); }
 
-/* 4. Full-Screen Drop-Screen Curtains (15-Page Navigation & Login Vault) */
+/* 4. Full-Screen Overlay Modals (15-Page Navigation & Login Vault) */
 .drop-screen {
   position: fixed;
   inset: 0;
@@ -277,18 +243,18 @@ html:not([data-copy-mode="orig"]) .copy-orig { display: none !important; }
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   color: #FFFFFF;
-  clip-path: inset(0 0 100% 0);
+  opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: clip-path 0.52s var(--ease-wing), visibility 0s linear 0.52s;
+  transition: opacity 0.18s ease, visibility 0s linear 0.18s;
   overflow-y: auto;
   padding: 28px 0 44px;
 }
 .drop-screen.is-open {
-  clip-path: inset(0 0 0 0);
+  opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: clip-path 0.52s var(--ease-wing), visibility 0s linear 0s;
+  transition: opacity 0.18s ease, visibility 0s linear 0s;
 }
 .drop-head {
   display: flex;
@@ -319,11 +285,8 @@ html:not([data-copy-mode="orig"]) .copy-orig { display: none !important; }
   border-radius: 12px;
   color: #CBD5E1;
   border: 1px solid transparent;
-  transform: translateY(14px);
-  opacity: 0;
-  transition: transform 0.4s var(--ease-glide), opacity 0.4s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
-.drop-screen.is-open .drop-route-item { transform: translateY(0); opacity: 1; }
 .drop-route-item:hover, .drop-route-item.is-active {
   background: rgba(255,255,255,0.06);
   border-color: var(--accent-border);
@@ -345,10 +308,7 @@ html:not([data-copy-mode="orig"]) .copy-orig { display: none !important; }
   aspect-ratio: 16 / 10;
   background: #FFFFFF;
   overflow: hidden;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  transition: clip-path 0.34s var(--ease-wing);
 }
-.drop-monitor-img-wrap.is-wiping { clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%); }
 .drop-monitor-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
 .drop-monitor-body { padding: 20px 22px; }
 .drop-monitor-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--accent-on-dark); margin-bottom: 6px; }
@@ -481,9 +441,8 @@ html:not([data-copy-mode="orig"]) .copy-orig { display: none !important; }
   height: 100%;
   object-fit: cover;
   clip-path: polygon(0 0, 100% 0, 93% 100%, 0 100%);
-  transition: clip-path 0.48s var(--ease-wing), transform 0.48s var(--ease-wing);
+  transition: opacity 0.18s ease;
 }
-.swipe-visual.is-wiping img { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); transform: scale(1.04); }
 .swipe-content { padding: 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
 .swipe-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .swipe-tab {
@@ -649,7 +608,7 @@ html:not([data-copy-mode="orig"]) .copy-orig { display: none !important; }
 .ultra-footer { background: var(--obsidian); color: #CBD5E1; padding: 48px 0 38px; border-top: 1px solid var(--line-dark); margin-top: 40px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .diag-blade, .drop-screen, .swipe-visual img, .dossier-drawer, .pill-fill { transition: none !important; animation: none !important; }
+  .drop-screen, .swipe-visual img, .dossier-drawer, .pill-fill { transition: none !important; animation: none !important; }
 }
 
 /* Responsive Tablet & 390px Mobile */
@@ -661,13 +620,24 @@ html:not([data-copy-mode="orig"]) .copy-orig { display: none !important; }
   .partner-strip-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
+  :root,
+  [data-palette="crimson"],
+  [data-palette="blue"],
+  [data-palette="brass"] {
+    --obsidian: #0C1E38;
+    --navy: #102646;
+    --navy-elevated: #163259;
+  }
   .container { padding: 0 16px; }
-  .theme-strip { padding: 6px 0; }
+  .theme-strip { background: #09172B; padding: 6px 0; }
   .theme-strip-inner { justify-content: center; gap: 6px; }
   .theme-strip-label, .theme-strip-copy { display: none; }
   .seg-pill-btn { padding: 5px 10px; font-size: 11px; gap: 5px; }
   .pill-dock-wrap { padding: 8px 12px 10px; }
-  .pill-dock { padding: 6px 8px; }
+  .pill-dock { background: rgba(12, 30, 56, 0.94); padding: 6px 8px; }
+  .drop-screen { background: rgba(12, 30, 56, 0.97); }
+  .dark-input { background: rgba(9, 23, 43, 0.78); }
+  .hero-photo-chip { background: rgba(12, 30, 56, 0.88); }
   .dock-crest img { height: 28px; }
   .dock-wordmark, .dock-std-link { display: none; }
   .hero-band { padding: 26px 0 48px; }

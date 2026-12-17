@@ -1054,10 +1054,9 @@
   };
 
   // -------------------------------------------------------------------------
-  // Interactive Controllers & 420ms Diagonal Curtain Routing
+  // Interactive Controllers & Instant Routing
   // -------------------------------------------------------------------------
   const stage = document.getElementById('ultraStage');
-  const curtain = document.getElementById('diagCurtain');
   const dropMenu = document.getElementById('dropMenu');
   const dropLogin = document.getElementById('dropLogin');
   const dossierBackdrop = document.getElementById('dossierBackdrop');
@@ -1100,10 +1099,9 @@
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
-  function navigateTo(routeKey, skipCurtain) {
+  function navigateTo(routeKey) {
     const target = ROUTES.some((x) => x.id === routeKey) ? routeKey : 'home';
     closeDrops();
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     try {
       if (window.location.origin && window.location.origin !== 'null' && window.location.protocol !== 'about:') {
@@ -1115,16 +1113,7 @@
       }
     } catch (_) {}
 
-    if (skipCurtain || reduce || !curtain) {
-      mountRoute(target);
-      return;
-    }
-
-    curtain.classList.remove('is-active');
-    void curtain.offsetWidth;
-    curtain.classList.add('is-active');
-    setTimeout(() => mountRoute(target), 200);
-    setTimeout(() => curtain.classList.remove('is-active'), 440);
+    mountRoute(target);
   }
 
   function bindStageEvents(route) {
@@ -1142,13 +1131,7 @@
       function showSwipe(idx) {
         swipeIdx = (idx + SWIPE_SCENES.length) % SWIPE_SCENES.length;
         const sc = SWIPE_SCENES[swipeIdx];
-        if (visual) {
-          visual.classList.add('is-wiping');
-          setTimeout(() => {
-            if (img) { img.src = sc.img; img.alt = sc.title; }
-            visual.classList.remove('is-wiping');
-          }, 210);
-        }
+        if (img) { img.src = sc.img; img.alt = sc.title; }
         if (kicker) kicker.textContent = sc.kicker;
         if (title) title.textContent = sc.title;
         if (desc) desc.textContent = sc.desc;
@@ -1339,8 +1322,8 @@
     const monDesc = document.getElementById('dropMonitorDesc');
 
     if (routesWrap) {
-      routesWrap.innerHTML = ROUTES.map((r, i) => `
-        <a href="#${r.id}" class="drop-route-item" data-route="${r.id}" style="transition-delay:${Math.min(i * 18, 220)}ms;">
+      routesWrap.innerHTML = ROUTES.map((r) => `
+        <a href="#${r.id}" class="drop-route-item" data-route="${r.id}">
           <span class="drop-route-num">${r.num}</span>
           <span class="drop-route-name">${esc(r.label)}</span>
         </a>`).join('');
@@ -1349,11 +1332,7 @@
         const preview = () => {
           const r = ROUTES.find((x) => x.id === item.dataset.route);
           if (!r || !monWrap) return;
-          monWrap.classList.add('is-wiping');
-          setTimeout(() => {
-            if (monImg) { monImg.src = r.img; monImg.alt = r.label; }
-            monWrap.classList.remove('is-wiping');
-          }, 140);
+          if (monImg) { monImg.src = r.img; monImg.alt = r.label; }
           if (monKick) monKick.textContent = `PAGE ${r.num} // LIVE PREVIEW`;
           if (monTitle) monTitle.textContent = r.label;
           if (monDesc) monDesc.textContent = r.desc;
@@ -1388,7 +1367,7 @@
       const link = e.target.closest('[data-route]');
       if (link) {
         e.preventDefault();
-        navigateTo(link.getAttribute('data-route'), false);
+        navigateTo(link.getAttribute('data-route'));
       }
     });
 
@@ -1438,11 +1417,11 @@
     } catch (_) {}
     applyPalette(queryPalette || getStored('nebaa_ultra_palette', 'crimson'));
     applyCopyMode(getStored('nebaa_copy_mode', 'exec'));
-    navigateTo(hashRoute, true);
+    navigateTo(hashRoute);
 
     window.addEventListener('hashchange', () => {
       const hr = (window.location.hash || '').replace(/^#/, '').trim() || 'home';
-      if (hr !== currentRoute) navigateTo(hr, true);
+      if (hr !== currentRoute) navigateTo(hr);
     });
   }
 
