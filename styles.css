@@ -2879,3 +2879,20 @@ html:not([data-copy-mode="orig"]) .copy-orig {
     padding-bottom: 12px;
   }
 }
+
+/* Subtle phone-only midnight navy lift for OLED screens (desktop stays untouched at #0B192C / #081322) */
+@media (max-width: 640px) {
+  :root,
+  [data-palette="crimson"],
+  [data-palette="blue"],
+  [data-palette="brass"] {
+    --navy: #102646;
+    --navy-deep: #0C1E38;
+    --navy-mid: #18345C;
+  }
+
+  [data-palette="brass"] {
+    --cta-light: #102646;
+    --cta-light-hover: #18345C;
+  }
+}
